@@ -305,7 +305,7 @@ export function ServiziPage() {
               className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory"
             >
               <AnimatePresence mode="popLayout">
-                {filteredServices.map((service) => {
+                {filteredServices.map((service, idx) => {
                   const isSelected = selectedIds.includes(service.id);
                   return (
                     <motion.article
@@ -315,64 +315,43 @@ export function ServiziPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={prefersReduced ? undefined : { opacity: 0, scale: 0.94 }}
                       transition={{ duration: 0.25 }}
-                      className={`snap-start shrink-0 w-[82vw] sm:w-[46vw] lg:w-[29%] flex flex-col justify-between border bg-[#FDFBF7] transition-colors ${
-                        isSelected ? 'border-[#1C130C] shadow-md' : 'border-[#B08A4F]/35'
+                      className={`snap-start shrink-0 w-[82vw] sm:w-[44vw] lg:w-[27%] min-h-[300px] flex flex-col justify-between border bg-[#FDFBF7] p-6 sm:p-7 transition-colors ${
+                        isSelected
+                          ? 'border-[#1C130C] shadow-[0_14px_34px_rgba(28,19,12,0.08)]'
+                          : 'border-[#B08A4F]/35 hover:border-[#1C130C]/60'
                       }`}
                     >
-                      <div>
-                        {/* Visual Top */}
-                        {service.image ? (
-                          <div className="aspect-[4/3] overflow-hidden bg-[#E9DFCE]">
-                            <img
-                              src={service.image}
-                              alt={service.imageAlt ?? service.name}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                            />
-                          </div>
-                        ) : (
-                          <div className="aspect-[4/3] bg-[#1C130C] text-[#F6F1E7] flex flex-col items-center justify-center p-6 text-center">
-                            <img
-                              src={MEDIA.logoGoldSvg}
-                              alt=""
-                              aria-hidden="true"
-                              className="h-10 w-auto mb-3 opacity-85"
-                            />
-                            <span className="text-[10px] uppercase tracking-[0.26em] text-[#C8A56C]">
-                              {service.category}
-                            </span>
-                            <span className="mt-1 font-editorial italic text-2xl">
-                              {service.name}
-                            </span>
-                          </div>
-                        )}
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#B08A4F]/25">
+                          <span className="font-editorial text-2xl text-[#B08A4F] tabular-nums">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F6C35] text-right">
+                            {service.category}
+                          </span>
+                        </div>
 
-                        <div className="p-6 space-y-2.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F6C35]">
-                              {service.category}
-                            </span>
-                            {service.id === 'acconciatura-sposa' && (
-                              <TransitionLink
-                                to="/matrimoni"
-                                className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1C130C] underline"
-                              >
-                                Dettagli <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                              </TransitionLink>
-                            )}
-                          </div>
-
-                          <h3 className="font-editorial text-2xl sm:text-3xl text-[#1C130C]">
+                        <div className="space-y-2.5">
+                          <h3 className="font-editorial text-2xl sm:text-3xl leading-tight text-[#1C130C]">
                             {service.name}
                           </h3>
                           <p className="text-sm leading-relaxed text-[#46382B]">
                             {service.description}
                           </p>
+                          {service.id === 'acconciatura-sposa' && (
+                            <TransitionLink
+                              to="/matrimoni"
+                              className="inline-flex items-center gap-1 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F6C35] underline hover:text-[#1C130C]"
+                            >
+                              Scopri il percorso sposa{' '}
+                              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                            </TransitionLink>
+                          )}
                         </div>
                       </div>
 
                       {/* Price, Duration & Quick Add */}
-                      <div className="px-6 pb-6 pt-4 border-t border-[#E9DFCE] space-y-4">
+                      <div className="pt-5 mt-6 border-t border-[#E9DFCE] space-y-4">
                         <div className="flex items-baseline justify-between gap-3">
                           <span className="font-editorial text-2xl sm:text-3xl text-[#1C130C] tabular-nums">
                             {service.priceDisplay}
