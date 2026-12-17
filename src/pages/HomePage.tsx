@@ -60,22 +60,22 @@ const SERVIZI_CARDS = [
   {
     title: 'Beauty & Hair SPA',
     subtitle: 'Olaplex, collagene, cheratina e rituali rigeneranti al lavatesta.',
-    image: mediaUrl('Galleria09.jpg'),
-    alt: 'Rituale Beauty e Hair SPA con Olaplex e collagene a Gallarate',
+    image: MEDIA.hairSpa,
+    alt: 'Rituale Beauty e Hair SPA al lavatesta con Olaplex e collagene a Gallarate',
     youtubeId: MEDIA.reels.trattamentoCheratina,
   },
   {
     title: 'Extension e Infoltimento',
     subtitle: 'Cheratina, Trimmer e Microlinea su misura per volume e lunghezza.',
-    image: mediaUrl('Galleria05.jpg'),
-    alt: 'Extension professionali e infoltimento naturale Nicole Vinti',
+    image: MEDIA.chiSono.risultati,
+    alt: 'Lunghezza e volume naturale con extension professionali Nicole Vinti',
     youtubeId: MEDIA.reels.extensionInfoltimento,
   },
   {
     title: 'Tagli, Balayage ed Effetti Luce',
     subtitle: 'Taglio sartoriale donna, shatush a mano libera, balayage e gloss.',
-    image: mediaUrl('Galleria08.jpg'),
-    alt: 'Taglio sartoriale e balayage luminoso nel salone Nicole Vinti',
+    image: MEDIA.copertina,
+    alt: 'Balayage luminoso e piega sartoriale nel salone Nicole Vinti',
     youtubeId: MEDIA.reels.acconciatura,
   },
   {
@@ -542,8 +542,8 @@ export function HomePage() {
               <EditorialCollage
                 primarySrc={MEDIA.hairSpa}
                 primaryAlt="Spazio rigenerativo Hair SPA nel concept store di Gallarate"
-                secondarySrc={mediaUrl('Galleria15.jpg')}
-                secondaryAlt="Styling e luce naturale nel concept store Total Emotion"
+                secondarySrc={MEDIA.chiSono.analisiFisionomica}
+                secondaryAlt="Consulenza personalizzata e studio fisionomico in salone"
                 label="SPAZIO RIGENERATIVO • GALLARATE"
               />
             </div>

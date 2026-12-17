@@ -45,7 +45,7 @@ export const SERVICES: ServiceItem[] = [
     durationDisplay: '1 ora',
     durationMinutes: 60,
     image: MEDIA.chiSono.risultati,
-    imageAlt: 'Risultato colore personalizzato e taglio sartoriale Nicole Vinti',
+    imageAlt: 'Colorazione personalizzata intensa e luminosa realizzata da Nicole Vinti',
   },
   {
     id: 'shatush',
@@ -59,8 +59,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('Galleria04.jpg'),
-    imageAlt: 'Effetti luce e schiariture morbide firmate Nicole Vinti',
+    image: MEDIA.chiSono.ascoltoConsulenza,
+    imageAlt: 'Shatush biondo naturale a mano libera realizzato da Nicole Vinti',
   },
   {
     id: 'balayage',
@@ -74,8 +74,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora e mezza',
     durationMinutes: 90,
-    image: mediaUrl('Galleria08.jpg'),
-    imageAlt: 'Balayage luminoso con sfumature sartoriali nel salone di Gallarate',
+    image: MEDIA.copertina,
+    imageAlt: 'Balayage biondo luminoso con punti luce definiti nel salone di Gallarate',
   },
   {
     id: 'riflessante-shades',
@@ -90,7 +90,7 @@ export const SERVICES: ServiceItem[] = [
     durationDisplay: '1 ora',
     durationMinutes: 60,
     image: MEDIA.chiSono.analisiFisionomica,
-    imageAlt: 'Consulenza cromatica per riflessante Shades Nicole Vinti',
+    imageAlt: 'Riflessante Shades gloss su castano luminoso Nicole Vinti',
   },
 
   // TRATTAMENTI & HAIR SPA
@@ -121,8 +121,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: mediaUrl('Galleria14.jpg'),
-    imageAlt: 'Trattamento Gold Collagene Hair SPA per morbidezza e lucentezza',
+    image: MEDIA.hairSpa,
+    imageAlt: 'Trattamento Gold Collagene al lavatesta Hair SPA',
   },
   {
     id: 'immersive',
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: mediaUrl('Galleria07.jpg'),
+    image: MEDIA.hairSpa,
     imageAlt: 'Trattamento Immersive rigenerante al lavatesta',
   },
   {
@@ -151,8 +151,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '55 minuti',
     durationMinutes: 55,
-    image: mediaUrl('Galleria15.jpg'),
-    imageAlt: 'Rituale olistico Hair Spa Abyssi Nicole Vinti',
+    image: MEDIA.hairSpa,
+    imageAlt: 'Rituale olistico Hair Spa Abyssi al lavatesta Nicole Vinti',
   },
   {
     id: 'clode-anticrespo',
@@ -166,7 +166,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '3 ore',
     durationMinutes: 180,
-    image: MEDIA.chiSono.risultati,
+    image: MEDIA.chiSono.analisiFisionomica,
     imageAlt: 'Capelli disciplinati e lucidi dopo trattamento Clodè anti-crespo',
   },
   {
@@ -181,8 +181,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: '3 ore',
     durationMinutes: 180,
-    image: mediaUrl('Galleria09.jpg'),
-    imageAlt: 'Capelli setosi con trattamento lisciante Clode',
+    image: MEDIA.chiSono.analisiFisionomica,
+    imageAlt: 'Capelli lisci setosi con trattamento lisciante Clode',
   },
 
   // TAGLIO & STYLING
@@ -198,8 +198,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: MEDIA.chiSono.ascoltoConsulenza,
-    imageAlt: 'Consulenza e taglio sartoriale donna da Nicole Vinti',
+    image: MEDIA.chiSono.analisiFisionomica,
+    imageAlt: 'Consulenza fisionomica e taglio sartoriale donna con Nicole Vinti',
   },
   {
     id: 'taglio-uomo',
@@ -214,7 +214,7 @@ export const SERVICES: ServiceItem[] = [
     durationDisplay: '30 minuti',
     durationMinutes: 30,
     image: MEDIA.nicolePortrait,
-    imageAlt: 'Taglio sartoriale uomo nel salone Nicole Vinti',
+    imageAlt: 'Taglio sartoriale uomo nel salone di Nicole Vinti a Gallarate',
   },
   {
     id: 'piega',
@@ -228,8 +228,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('Galleria06.jpg'),
-    imageAlt: 'Piega mossa con onde morbide realizzata in salone',
+    image: MEDIA.copertina,
+    imageAlt: 'Piega a spazzola e onde morbide realizzate in salone',
   },
 
   // EXTENSION & INFOLTIMENTO
@@ -245,8 +245,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('Galleria05.jpg'),
-    imageAlt: 'Extension alla cheratina dall’effetto naturale',
+    image: MEDIA.chiSono.risultati,
+    imageAlt: 'Lunghezza e volume naturale con extension alla cheratina',
   },
   {
     id: 'extension-trimmer',
@@ -260,8 +260,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('Galleria11.jpg'),
-    imageAlt: 'Infoltimento delicato con sistema Extension Trimmer',
+    image: MEDIA.chiSono.ascoltoConsulenza,
+    imageAlt: 'Infoltimento naturale e delicato con sistema Extension Trimmer',
   },
   {
     id: 'microlinea',
@@ -275,8 +275,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('Galleria13.jpg'),
-    imageAlt: 'Soluzione Microlinea su misura per infoltimento superiore',
+    image: MEDIA.chiSono.risultati,
+    imageAlt: 'Soluzione Microlinea su misura per infoltimento naturale',
   },
 
   // EVENTI & SPOSA
@@ -307,8 +307,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('Galleria02.jpg'),
-    imageAlt: 'Acconciatura elegante da cerimonia con onde strutturate',
+    image: mediaUrl('Galleria08.jpg'),
+    imageAlt: 'Acconciatura elegante da cerimonia e invitate con onde laterali',
   },
   {
     id: 'maquillage',
@@ -322,8 +322,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: MEDIA.brides[1].src,
-    imageAlt: 'Maquillage luminoso e acconciatura cerimonia Nicole Vinti',
+    image: mediaUrl('Galleria11.jpg'),
+    imageAlt: 'Maquillage luminoso per sposa e cerimonia realizzato da Nicole Vinti',
   },
 ];
 
