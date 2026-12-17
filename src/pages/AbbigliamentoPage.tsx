@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Camera, MapPin } from 'lucide-react';
 import { NV_LOOKBOOK_ITEMS } from '../data/gallery';
+import { MEDIA } from '../data/media';
 import { BOUTIQUE_FAQS } from '../data/faqs';
 import { NAV_ROUTES, SITE_INFO } from '../data/site';
 import { createFaqJsonLd, usePageSEO } from '../utils/seo';
@@ -171,6 +172,7 @@ export function AbbigliamentoPage() {
                 posterAlt={NV_LOOKBOOK_ITEMS[3].alt}
                 durationLabel="ATELIER"
                 badgeLabel="NV COLLECTION"
+                videoSrc={MEDIA.videos.nvCollection}
                 caption="Tessuti naturali, tagli sartoriali e prova privata nel concept store"
                 credit="@nvfashioncollection • Via E. Ferrario 24, Gallarate"
                 aspectClassName="aspect-[4/5]"

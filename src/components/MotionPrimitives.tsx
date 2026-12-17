@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { Plus, Play } from 'lucide-react';
+import { Pause, Play, Plus, Volume2, VolumeX, X } from 'lucide-react';
 import { usePageTransition } from '../context/usePageTransition';
 import type { FaqItem } from '../data/faqs';
 import { SITE_INFO } from '../data/site';
@@ -345,7 +345,7 @@ export function MarqueeBanner({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** Predisposed Reel/Video panel with real photographic poster & zero broken player */
+/** Functional Reel/Video panel supporting local MP4 files and YouTube Reels */
 export function VideoReelPanel({
   posterSrc,
   posterAlt,
@@ -353,7 +353,8 @@ export function VideoReelPanel({
   badgeLabel = 'REEL',
   caption,
   credit,
-  videoSrc = '', // TODO: Collegare sorgente video MP4/WebM reale quando disponibile
+  videoSrc = '',
+  youtubeId = '',
   aspectClassName = 'aspect-[9/14] sm:aspect-[4/5]',
 }: {
   posterSrc: string;
@@ -363,64 +364,172 @@ export function VideoReelPanel({
   caption: string;
   credit: string;
   videoSrc?: string;
+  youtubeId?: string;
   aspectClassName?: string;
 }) {
   const prefersReduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [ytActive, setYtActive] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(!prefersReduced);
+  const [isMuted, setIsMuted] = useState(true);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end start'],
   });
   const yImg = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
+  const toggleMp4Play = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      void vid.play();
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMp4Mute = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const next = !isMuted;
+    vid.muted = next;
+    setIsMuted(next);
+  };
+
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden border border-[#B08A4F]/35 bg-[#1C130C] text-[#F6F1E7] ${aspectClassName}`}
+      className={`group relative overflow-hidden border border-[#B08A4F]/35 bg-[#1C130C] text-[#F6F1E7] ${aspectClassName}`}
     >
-      {videoSrc ? (
-        <video
-          src={videoSrc}
-          poster={posterSrc}
-          autoPlay={!prefersReduced}
-          muted
-          loop
-          playsInline
-          className="h-full w-full object-cover"
-        />
+      {youtubeId && ytActive ? (
+        <div className="relative h-full w-full bg-[#1C130C]">
+          <iframe
+            src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+            title={caption}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+          <button
+            type="button"
+            onClick={() => setYtActive(false)}
+            aria-label="Chiudi riproduzione video"
+            className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1C130C]/85 border border-[#B08A4F]/60 text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : videoSrc ? (
+        <>
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            poster={posterSrc}
+            autoPlay={!prefersReduced}
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1C130C]/90 via-[#1C130C]/15 to-[#1C130C]/35"
+          />
+          {/* Top badges + controls */}
+          <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/75 backdrop-blur-sm border border-[#B08A4F]/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F6F1E7]">
+              <Play className="h-3 w-3 text-[#B08A4F] fill-[#B08A4F]" aria-hidden="true" />
+              {badgeLabel}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={toggleMp4Play}
+                aria-label={isPlaying ? 'Metti in pausa video' : 'Riproduci video'}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C130C]/80 border border-[#B08A4F]/50 text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
+              >
+                {isPlaying ? (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMp4Mute}
+                aria-label={isMuted ? 'Attiva audio video' : 'Disattiva audio video'}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C130C]/80 border border-[#B08A4F]/50 text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
+              >
+                {isMuted ? (
+                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+              <span className="rounded-full bg-[#F6F1E7]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1C130C]">
+                {durationLabel}
+              </span>
+            </div>
+          </div>
+          {/* Bottom editorial caption */}
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 p-5 sm:p-7">
+            <p className="font-editorial italic text-xl sm:text-2xl leading-snug text-[#FDFBF7]">
+              {caption}
+            </p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#DCCDB4]">{credit}</p>
+          </div>
+        </>
       ) : (
-        <motion.img
-          src={posterSrc}
-          alt={posterAlt}
-          loading="lazy"
-          style={prefersReduced ? undefined : { y: yImg, scale: 1.08 }}
-          className="h-full w-full object-cover"
-        />
+        <>
+          <motion.img
+            src={posterSrc}
+            alt={posterAlt}
+            loading="lazy"
+            style={prefersReduced ? undefined : { y: yImg, scale: 1.08 }}
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#1C130C]/90 via-[#1C130C]/20 to-[#1C130C]/35"
+          />
+          {/* Top badges */}
+          <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/75 backdrop-blur-sm border border-[#B08A4F]/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F6F1E7]">
+              <Play className="h-3 w-3 text-[#B08A4F] fill-[#B08A4F]" aria-hidden="true" />
+              {badgeLabel}
+            </span>
+            <span className="rounded-full bg-[#F6F1E7]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1C130C]">
+              {durationLabel}
+            </span>
+          </div>
+          {youtubeId && (
+            <button
+              type="button"
+              onClick={() => setYtActive(true)}
+              aria-label={`Riproduci reel: ${caption}`}
+              className="absolute inset-0 z-10 flex items-center justify-center focus-visible:outline-2"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B08A4F] bg-[#1C130C]/75 backdrop-blur-md text-[#F6F1E7] shadow-2xl transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#B08A4F] group-hover:text-[#1C130C]">
+                <Play className="h-6 w-6 translate-x-0.5 fill-current" aria-hidden="true" />
+              </span>
+            </button>
+          )}
+          {/* Bottom editorial caption */}
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 p-5 sm:p-7">
+            <p className="font-editorial italic text-xl sm:text-2xl leading-snug text-[#FDFBF7]">
+              {caption}
+            </p>
+            <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#DCCDB4]">{credit}</p>
+          </div>
+        </>
       )}
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#1C130C]/90 via-[#1C130C]/20 to-[#1C130C]/35"
-      />
-
-      {/* Top badges */}
-      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/75 backdrop-blur-sm border border-[#B08A4F]/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F6F1E7]">
-          <Play className="h-3 w-3 text-[#B08A4F] fill-[#B08A4F]" aria-hidden="true" />
-          {badgeLabel}
-        </span>
-        <span className="rounded-full bg-[#F6F1E7]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1C130C]">
-          {durationLabel}
-        </span>
-      </div>
-
-      {/* Bottom editorial caption */}
-      <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
-        <p className="font-editorial italic text-xl sm:text-2xl leading-snug text-[#FDFBF7]">
-          {caption}
-        </p>
-        <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-[#DCCDB4]">{credit}</p>
-      </div>
     </div>
   );
 }

@@ -218,6 +218,7 @@ export function MatrimoniPage() {
                 posterAlt={MEDIA.brides[1].alt}
                 durationLabel="00:45 min"
                 badgeLabel="BRIDAL REEL"
+                youtubeId={MEDIA.reels.percorsoSposa}
                 caption="L’arte dell’acconciatura sposa: prove, velo e luce con Nicole Vinti"
                 credit="@nicole_vinti_bridalhairstylist • Gallarate & Milano"
                 aspectClassName="aspect-[4/5]"
@@ -240,16 +241,30 @@ export function MatrimoniPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MEDIA.brides.map((b, i) => (
-              <ClipRevealImage
-                key={b.src}
-                src={b.src}
-                alt={b.alt}
-                aspectClassName="aspect-[3/4]"
-                delay={i * 0.06}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5">
+              <VideoReelPanel
+                posterSrc={MEDIA.brides[0].src}
+                posterAlt={MEDIA.brides[0].alt}
+                durationLabel="HAUTE COUTURE"
+                badgeLabel="ATELIER SPOSA"
+                videoSrc={MEDIA.videos.sposaHauteCouture}
+                caption="Parrucchiera Sposa & Haute Couture: dettagli dal backstage bridal"
+                credit="@nicole_vinti_bridalhairstylist • Gallarate"
+                aspectClassName="aspect-[4/5]"
               />
-            ))}
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-2 gap-5">
+              {MEDIA.brides.map((b, i) => (
+                <ClipRevealImage
+                  key={b.src}
+                  src={b.src}
+                  alt={b.alt}
+                  aspectClassName="aspect-[3/4]"
+                  delay={i * 0.06}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>

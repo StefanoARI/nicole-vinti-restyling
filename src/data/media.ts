@@ -1,9 +1,12 @@
 export const LOCAL_IMAGES_BASE = '/images/';
+export const LOCAL_VIDEOS_BASE = '/videos/';
 
 export const mediaUrl = (pathOrFilename: string): string => {
   const filename = pathOrFilename.split('/').pop() ?? pathOrFilename;
   return `${LOCAL_IMAGES_BASE}${filename}`;
 };
+
+export const videoUrl = (filename: string): string => `${LOCAL_VIDEOS_BASE}${filename}`;
 
 export const MEDIA = {
   logoGoldSvg: mediaUrl('Logo_Oro_No-Scritta_Nicole_Vinti.svg'),
@@ -50,4 +53,48 @@ export const MEDIA = {
     ],
   },
   copertina: mediaUrl('Copertina.png'),
+  videos: {
+    heroDesktop: videoUrl('Hero-Sito-Web.mp4'),
+    heroMobile: videoUrl('Hero-Mobile-Sito-Web.mp4'),
+    nvCollection: videoUrl('2026-11-17_NV-collection.mp4'),
+    sposaHauteCouture: videoUrl('Parrucchiera-Sposa-Haute-Couture.mp4'),
+  },
+  reels: {
+    esperienzaSalone: 'y2Y3lPw_f9I',
+    trattamentoCheratina: 't0lBVeYLll0',
+    extensionInfoltimento: 'aL58uFT9WXk',
+    acconciatura: 'AhPg8n2A4rY',
+    sposaCouture: 'JRysIuv6ie4',
+    percorsoSposa: 'Vzp7ll4Cqr4',
+    galleria: [
+      {
+        id: 'EXzySkJ9cJg',
+        title: 'Prima & Dopo',
+        poster: mediaUrl('Risultati.jpg'),
+        posterAlt: 'Prima e dopo di taglio sartoriale e colore Nicole Vinti',
+        durationLabel: 'REEL',
+      },
+      {
+        id: 'C2FnpLpNTq8',
+        title: 'Il segreto di un risultato naturale: colore, taglio ed extension',
+        poster: mediaUrl('Galleria05.jpg'),
+        posterAlt: 'Risultato naturale di colore, taglio ed extension a Gallarate',
+        durationLabel: 'REEL',
+      },
+      {
+        id: '7hVDVI9NfRI',
+        title: 'Restyling Acconciatura',
+        poster: mediaUrl('Galleria06.jpg'),
+        posterAlt: 'Restyling acconciatura realizzato da Nicole Vinti',
+        durationLabel: 'REEL',
+      },
+      {
+        id: 'JsBFNAoenQw',
+        title: 'Volevo il rosso di Sadie Sink… guardate il risultato!',
+        poster: mediaUrl('Galleria08.jpg'),
+        posterAlt: 'Colore rosso luminoso e balayage sartoriale Nicole Vinti',
+        durationLabel: 'REEL',
+      },
+    ],
+  },
 } as const;
