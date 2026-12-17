@@ -10,15 +10,36 @@ import {
 import { usePageTransition } from '../context/usePageTransition';
 import { EditorialEyebrow } from './MotionPrimitives';
 
-export function AppointmentBuilder() {
+export function AppointmentBuilder({
+  selectedIds: controlledIds,
+  onToggleService,
+  onReset,
+}: {
+  selectedIds?: string[];
+  onToggleService?: (id: string) => void;
+  onReset?: () => void;
+} = {}) {
   const { navigateTo } = usePageTransition();
   const prefersReduced = useReducedMotion();
-  const [selectedIds, setSelectedIds] = useState<string[]>(['taglio-donna', 'piega']);
+  const [internalIds, setInternalIds] = useState<string[]>(['taglio-donna', 'piega']);
+  const selectedIds = controlledIds ?? internalIds;
 
   const toggleService = (id: string) => {
-    setSelectedIds((prev) =>
+    if (onToggleService) {
+      onToggleService(id);
+      return;
+    }
+    setInternalIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
+  };
+
+  const resetSelection = () => {
+    if (onReset) {
+      onReset();
+      return;
+    }
+    setInternalIds([]);
   };
 
   const selectedServices = useMemo(
@@ -177,7 +198,7 @@ export function AppointmentBuilder() {
                 {selectedServices.length > 0 && (
                   <button
                     type="button"
-                    onClick={() => setSelectedIds([])}
+                    onClick={resetSelection}
                     className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.15em] text-[#76624E] hover:text-[#1C130C] transition-colors"
                   >
                     <RotateCcw className="h-3 w-3" aria-hidden="true" />

@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'motion/react';
-import { Check } from 'lucide-react';
 import { MEDIA } from '../data/media';
 import { NAV_ROUTES } from '../data/site';
 import { usePageSEO } from '../utils/seo';
@@ -218,50 +217,18 @@ export function ChiSonoPage() {
         </div>
       </section>
 
-      {/* 2. STORIA IN PRIMA PERSONA & SCHEDA ESSENZIALE */}
+      {/* 2. STORIA IN PRIMA PERSONA */}
       <section className="py-16 sm:py-20 bg-[#FDFBF7] border-y border-[#B08A4F]/25">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <EditorialEyebrow>IN PRIMA PERSONA</EditorialEyebrow>
-              <h2 className="font-editorial italic text-3xl sm:text-5xl leading-tight text-[#1C130C]">
-                “I capelli non sono un dettaglio esterno: sono l’estensione naturale di chi sei.”
-              </h2>
-              <p className="text-base leading-relaxed text-[#46382B] max-w-2xl">
-                Dal primo salone nel 1987 a Busto Arsizio a un metodo che unisce geometria del
-                taglio, studio dei lineamenti e alchimia cosmetica.
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 border border-[#B08A4F]/40 bg-[#F3ECDF] p-6 sm:p-8 space-y-4">
-              <div className="flex items-start gap-3">
-                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
-                    Ruolo
-                  </p>
-                  <p className="font-editorial text-2xl text-[#1C130C]">
-                    Fondatrice, Hairstylist & Consulente d’Immagine
-                  </p>
-                </div>
-              </div>
-              <div className="h-px bg-[#B08A4F]/25" />
-              <div className="flex items-start gap-3">
-                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
-                    Filosofia
-                  </p>
-                  <p className="text-sm text-[#46382B]">
-                    Ogni volto racchiude un equilibrio unico da ascoltare e rivelare.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="max-w-4xl space-y-4">
+            <EditorialEyebrow>IN PRIMA PERSONA</EditorialEyebrow>
+            <h2 className="font-editorial italic text-3xl sm:text-5xl leading-tight text-[#1C130C]">
+              “I capelli non sono un dettaglio esterno: sono l’estensione naturale di chi sei.”
+            </h2>
+            <p className="text-base leading-relaxed text-[#46382B] max-w-2xl">
+              Dal primo salone nel 1987 a Busto Arsizio a un metodo che unisce geometria del
+              taglio, studio dei lineamenti e alchimia cosmetica.
+            </p>
           </div>
         </div>
       </section>

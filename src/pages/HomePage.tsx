@@ -129,16 +129,26 @@ export function HomePage() {
             transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             className="relative h-full min-h-[75vh] overflow-hidden"
           >
-            <motion.img
-              src={MEDIA.nicolePortrait}
-              alt="Ritratto editoriale di Nicole Vinti Hair Stylist a Gallarate"
-              loading="eager"
-              fetchPriority="high"
-              initial={prefersReduced ? false : { scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full object-cover object-top"
-            />
+            {prefersReduced ? (
+              <img
+                src={MEDIA.nicolePortrait}
+                alt="Ritratto editoriale di Nicole Vinti Hair Stylist a Gallarate"
+                loading="eager"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <video
+                src={MEDIA.videos.nicoleAlLavoro}
+                poster={MEDIA.nicolePortrait}
+                aria-label="Nicole Vinti al lavoro su taglio e piega nel concept store di Gallarate"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            )}
           </motion.div>
 
           <motion.div
