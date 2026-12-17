@@ -8,6 +8,7 @@ import { createFaqJsonLd, HAIR_SALON_JSON_LD, usePageSEO } from '../utils/seo';
 import {
   AnimatedCounter,
   ClipRevealImage,
+  EditorialCollage,
   EditorialEyebrow,
   FaqAccordion,
   MagneticWrap,
@@ -59,29 +60,29 @@ const SERVIZI_CARDS = [
   {
     title: 'Beauty & Hair SPA',
     subtitle: 'Olaplex, collagene, cheratina e rituali rigeneranti al lavatesta.',
-    image: MEDIA.hairSpa,
+    image: mediaUrl('Galleria09.jpg'),
     alt: 'Rituale Beauty e Hair SPA con Olaplex e collagene a Gallarate',
     youtubeId: MEDIA.reels.trattamentoCheratina,
   },
   {
     title: 'Extension e Infoltimento',
     subtitle: 'Cheratina, Trimmer e Microlinea su misura per volume e lunghezza.',
-    image: mediaUrl('2026/12/Galleria05.jpg'),
+    image: mediaUrl('Galleria05.jpg'),
     alt: 'Extension professionali e infoltimento naturale Nicole Vinti',
     youtubeId: MEDIA.reels.extensionInfoltimento,
   },
   {
     title: 'Tagli, Balayage ed Effetti Luce',
     subtitle: 'Taglio sartoriale donna, shatush a mano libera, balayage e gloss.',
-    image: mediaUrl('2026/12/Galleria08.jpg'),
+    image: mediaUrl('Galleria08.jpg'),
     alt: 'Taglio sartoriale e balayage luminoso nel salone Nicole Vinti',
     youtubeId: MEDIA.reels.acconciatura,
   },
   {
     title: 'Parrucchiera Sposa & Haute Couture',
     subtitle: 'Consulenza bridal, prove dedicate e acconciature per il giorno del sì.',
-    image: MEDIA.brides[0].src,
-    alt: MEDIA.brides[0].alt,
+    image: mediaUrl('Galleria02.jpg'),
+    alt: 'Acconciatura sposa Haute Couture firmata Nicole Vinti',
     youtubeId: MEDIA.reels.sposaCouture,
   },
 ];
@@ -131,46 +132,64 @@ export function HomePage() {
       >
         <VerticalEdgeLabel text="GALLARATE — MILANO — PARIGI" side="left" />
 
-        {/* Triptych background grid */}
+        {/* Triptych background grid with staggered entrance & differential parallax */}
         <div
           aria-hidden="true"
           className="absolute inset-0 grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 px-2 sm:px-6 pt-3 pb-3 opacity-85"
         >
           <motion.div
             style={prefersReduced ? undefined : { y: yCol1 }}
+            initial={prefersReduced ? false : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             className="relative h-full min-h-[75vh] overflow-hidden"
           >
-            <img
+            <motion.img
               src={MEDIA.nicolePortrait}
               alt="Ritratto editoriale di Nicole Vinti Hair Stylist a Gallarate"
               loading="eager"
               fetchPriority="high"
+              initial={prefersReduced ? false : { scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               className="h-full w-full object-cover object-top"
             />
           </motion.div>
 
           <motion.div
             style={prefersReduced ? undefined : { y: yCol2 }}
+            initial={prefersReduced ? false : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.4 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+            transition={{ duration: 1.0, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="hidden md:block relative h-full min-h-[75vh] overflow-hidden"
           >
-            <img
+            <motion.img
               src={MEDIA.hairSpa}
               alt="Zona Hair SPA e rituali rigeneranti Nicole Vinti"
               loading="eager"
               fetchPriority="high"
+              initial={prefersReduced ? false : { scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.25, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="h-full w-full object-cover editorial-bw"
             />
           </motion.div>
 
           <motion.div
             style={prefersReduced ? undefined : { y: yCol3 }}
+            initial={prefersReduced ? false : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }}
+            animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+            transition={{ duration: 1.05, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="hidden md:block relative h-full min-h-[75vh] overflow-hidden"
           >
-            <img
-              src={MEDIA.brides[0].src}
-              alt={MEDIA.brides[0].alt}
+            <motion.img
+              src={MEDIA.brides[3].src}
+              alt={MEDIA.brides[3].alt}
               loading="eager"
               fetchPriority="high"
+              initial={prefersReduced ? false : { scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.3, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="h-full w-full object-cover object-top"
             />
           </motion.div>
@@ -272,6 +291,8 @@ export function HomePage() {
                 src={MEDIA.nicolePortrait}
                 alt="Nicole Vinti — Fondatrice e Creative Director del concept store di Gallarate"
                 aspectClassName="aspect-[3/4]"
+                revealStyle="wipe-right"
+                parallax
                 bwToColor
                 caption="Nicole Vinti — Fondatrice & Creative Director"
               />
@@ -518,16 +539,13 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative">
-                <ClipRevealImage
-                  src={MEDIA.hairSpa}
-                  alt="Spazio rigenerativo Hair SPA nel concept store di Gallarate"
-                  aspectClassName="aspect-[16/11]"
-                />
-                <span className="mt-3 inline-block text-[11px] uppercase tracking-[0.24em] text-[#C8A56C]">
-                  SPAZIO RIGENERATIVO • GALLARATE
-                </span>
-              </div>
+              <EditorialCollage
+                primarySrc={MEDIA.hairSpa}
+                primaryAlt="Spazio rigenerativo Hair SPA nel concept store di Gallarate"
+                secondarySrc={mediaUrl('Galleria15.jpg')}
+                secondaryAlt="Styling e luce naturale nel concept store Total Emotion"
+                label="SPAZIO RIGENERATIVO • GALLARATE"
+              />
             </div>
           </div>
 
@@ -627,45 +645,50 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVIZI_CARDS.map((card, idx) => (
-              <div
-                key={card.title}
-                className="group relative border border-[#B08A4F]/30 bg-[#FDFBF7] overflow-hidden hover:border-[#1C130C] transition-colors flex flex-col"
-              >
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#E9DFCE]">
-                  <TransitionLink to="/servizi" className="block h-full w-full">
-                    <img
-                      src={card.image}
-                      alt={card.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </TransitionLink>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveServiceReel({ title: card.title, youtubeId: card.youtubeId })
-                    }
-                    aria-label={`Guarda il reel ${card.title}`}
-                    className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/85 backdrop-blur-sm border border-[#B08A4F]/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
-                  >
-                    <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                    <span>Reel</span>
-                  </button>
-                </div>
-                <TransitionLink to="/servizi" className="p-5 flex-1 block">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#8F6C35]">
-                    <span>0{idx + 1}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
+            {SERVIZI_CARDS.map((card, idx) => {
+              const styles = ['curtain-up', 'wipe-left', 'curtain-down', 'wipe-right'] as const;
+              return (
+                <div
+                  key={card.title}
+                  className="group relative border border-[#B08A4F]/30 bg-[#FDFBF7] overflow-hidden hover:border-[#1C130C] transition-colors flex flex-col"
+                >
+                  <div className="relative">
+                    <TransitionLink to="/servizi" className="block">
+                      <ClipRevealImage
+                        src={card.image}
+                        alt={card.alt}
+                        aspectClassName="aspect-[3/4]"
+                        revealStyle={styles[idx % styles.length]}
+                        delay={idx * 0.08}
+                        parallax={idx % 2 === 1}
+                      />
+                    </TransitionLink>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveServiceReel({ title: card.title, youtubeId: card.youtubeId })
+                      }
+                      aria-label={`Guarda il reel ${card.title}`}
+                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/85 backdrop-blur-sm border border-[#B08A4F]/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
+                    >
+                      <Play className="h-3 w-3 fill-current" aria-hidden="true" />
+                      <span>Reel</span>
+                    </button>
                   </div>
-                  <h3 className="mt-2 font-editorial text-2xl text-[#1C130C]">{card.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C4B3B]">{card.subtitle}</p>
-                </TransitionLink>
-              </div>
-            ))}
+                  <TransitionLink to="/servizi" className="p-5 flex-1 block">
+                    <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#8F6C35]">
+                      <span>0{idx + 1}</span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="mt-2 font-editorial text-2xl text-[#1C130C]">{card.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5C4B3B]">{card.subtitle}</p>
+                  </TransitionLink>
+                </div>
+              );
+            })}
           </div>
 
           <AnimatePresence>
@@ -799,21 +822,28 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Horizontal strip with 4 real bride photos */}
+          {/* Horizontal asymmetric spread with 4 real bride photos */}
           <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory">
-            {MEDIA.brides.map((bride, idx) => (
-              <div
-                key={bride.src}
-                className="snap-start shrink-0 w-[76vw] sm:w-[44vw] lg:w-[23.5%]"
-              >
-                <ClipRevealImage
-                  src={bride.src}
-                  alt={bride.alt}
-                  aspectClassName="aspect-[3/4]"
-                  delay={idx * 0.06}
-                />
-              </div>
-            ))}
+            {MEDIA.brides.map((bride, idx) => {
+              const styles = ['wipe-right', 'curtain-up', 'curtain-down', 'wipe-left'] as const;
+              return (
+                <div
+                  key={bride.src}
+                  className={`snap-start shrink-0 w-[76vw] sm:w-[44vw] lg:w-[23.5%] ${
+                    idx % 2 === 1 ? 'sm:mt-6' : ''
+                  }`}
+                >
+                  <ClipRevealImage
+                    src={bride.src}
+                    alt={bride.alt}
+                    aspectClassName="aspect-[3/4]"
+                    revealStyle={styles[idx % styles.length]}
+                    parallax
+                    delay={idx * 0.08}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

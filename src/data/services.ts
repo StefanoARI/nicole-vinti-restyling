@@ -59,7 +59,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('2026/12/Galleria04.jpg'),
+    image: mediaUrl('Galleria04.jpg'),
     imageAlt: 'Effetti luce e schiariture morbide firmate Nicole Vinti',
   },
   {
@@ -74,7 +74,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora e mezza',
     durationMinutes: 90,
-    image: mediaUrl('2026/12/Galleria08.jpg'),
+    image: mediaUrl('Galleria08.jpg'),
     imageAlt: 'Balayage luminoso con sfumature sartoriali nel salone di Gallarate',
   },
   {
@@ -121,8 +121,8 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: MEDIA.hairSpa,
-    imageAlt: 'Trattamento Gold Collagene Hair SPA',
+    image: mediaUrl('Galleria14.jpg'),
+    imageAlt: 'Trattamento Gold Collagene Hair SPA per morbidezza e lucentezza',
   },
   {
     id: 'immersive',
@@ -136,7 +136,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: MEDIA.hairSpa,
+    image: mediaUrl('Galleria07.jpg'),
     imageAlt: 'Trattamento Immersive rigenerante al lavatesta',
   },
   {
@@ -151,7 +151,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '55 minuti',
     durationMinutes: 55,
-    image: MEDIA.hairSpa,
+    image: mediaUrl('Galleria15.jpg'),
     imageAlt: 'Rituale olistico Hair Spa Abyssi Nicole Vinti',
   },
   {
@@ -181,7 +181,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: '3 ore',
     durationMinutes: 180,
-    image: mediaUrl('2026/12/Galleria09.jpg'),
+    image: mediaUrl('Galleria09.jpg'),
     imageAlt: 'Capelli setosi con trattamento lisciante Clode',
   },
 
@@ -228,7 +228,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('2026/12/Galleria06.jpg'),
+    image: mediaUrl('Galleria06.jpg'),
     imageAlt: 'Piega mossa con onde morbide realizzata in salone',
   },
 
@@ -245,7 +245,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('2026/12/Galleria05.jpg'),
+    image: mediaUrl('Galleria05.jpg'),
     imageAlt: 'Extension alla cheratina dall’effetto naturale',
   },
   {
@@ -260,7 +260,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('2026/12/Galleria11.jpg'),
+    image: mediaUrl('Galleria11.jpg'),
     imageAlt: 'Infoltimento delicato con sistema Extension Trimmer',
   },
   {
@@ -275,7 +275,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: true,
     durationDisplay: 'Durata variabile',
     durationMinutes: null,
-    image: mediaUrl('2026/12/Galleria13.jpg'),
+    image: mediaUrl('Galleria13.jpg'),
     imageAlt: 'Soluzione Microlinea su misura per infoltimento superiore',
   },
 
@@ -307,7 +307,7 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '1 ora',
     durationMinutes: 60,
-    image: mediaUrl('2026/12/Galleria02.jpg'),
+    image: mediaUrl('Galleria02.jpg'),
     imageAlt: 'Acconciatura elegante da cerimonia con onde strutturate',
   },
   {

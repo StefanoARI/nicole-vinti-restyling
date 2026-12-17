@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Camera, MapPin } from 'lucide-react';
 import { NV_LOOKBOOK_ITEMS } from '../data/gallery';
 import { MEDIA } from '../data/media';
@@ -69,6 +70,7 @@ export function AbbigliamentoPage() {
     jsonLd: createFaqJsonLd(BOUTIQUE_FAQS),
   });
 
+  const prefersReduced = useReducedMotion();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   return (
@@ -127,6 +129,8 @@ export function AbbigliamentoPage() {
                 src={NV_LOOKBOOK_ITEMS[0].src}
                 alt={NV_LOOKBOOK_ITEMS[0].alt}
                 aspectClassName="aspect-[3/4]"
+                revealStyle="wipe-left"
+                parallax
                 priority
               />
             </div>
@@ -239,17 +243,37 @@ export function AbbigliamentoPage() {
 
           <div className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory">
             {NV_LOOKBOOK_ITEMS.map((item, idx) => (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="group snap-start shrink-0 w-[72vw] sm:w-[40vw] lg:w-[24%] text-left focus-visible:outline-2"
+                initial={
+                  prefersReduced
+                    ? false
+                    : {
+                        opacity: 0.4,
+                        clipPath:
+                          idx % 2 === 0
+                            ? 'inset(18% 0% 0% 0%)'
+                            : 'inset(0% 0% 18% 0%)',
+                      }
+                }
+                whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.75, delay: (idx % 4) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                className={`group snap-start shrink-0 w-[72vw] sm:w-[40vw] lg:w-[24%] text-left focus-visible:outline-2 ${
+                  idx % 2 === 1 ? 'sm:mt-6' : ''
+                }`}
               >
                 <div className="relative aspect-[3/4] overflow-hidden border border-[#B08A4F]/30 bg-[#E9DFCE]">
-                  <img
+                  <motion.img
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
+                    initial={prefersReduced ? false : { scale: 1.08 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <span className="absolute bottom-3 right-3 rounded-full bg-[#1C130C]/80 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#F6F1E7] opacity-0 group-hover:opacity-100 transition-opacity">
@@ -259,7 +283,7 @@ export function AbbigliamentoPage() {
                 <p className="mt-3 font-editorial italic text-lg text-[#1C130C] line-clamp-1">
                   {item.caption}
                 </p>
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>

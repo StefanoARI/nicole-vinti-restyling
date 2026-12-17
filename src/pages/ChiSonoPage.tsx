@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import { Check } from 'lucide-react';
-import { MEDIA } from '../data/media';
+import { MEDIA, mediaUrl } from '../data/media';
 import { NAV_ROUTES } from '../data/site';
 import { usePageSEO } from '../utils/seo';
 import {
   AnimatedCounter,
   ClipRevealImage,
+  EditorialCollage,
   EditorialEyebrow,
   MaskedReveal,
   ParallaxOutlineWord,
@@ -224,6 +225,8 @@ export function ChiSonoPage() {
                 src={MEDIA.nicolePortrait}
                 alt="Ritratto di Nicole Vinti, Hair Stylist e Consulente d’Immagine"
                 aspectClassName="aspect-[3/4]"
+                revealStyle="center-split"
+                parallax
                 priority
               />
             </div>
@@ -367,9 +370,13 @@ export function ChiSonoPage() {
             </div>
 
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
-              {MEDIA.chiSono.logos.map((logo) => (
-                <div
+              {MEDIA.chiSono.logos.map((logo, idx) => (
+                <motion.div
                   key={logo.name}
+                  initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.55, delay: idx * 0.1 }}
                   className="flex h-24 items-center justify-center border border-[#B08A4F]/30 bg-[#FDFBF7] px-5 py-4"
                 >
                   <img
@@ -378,7 +385,7 @@ export function ChiSonoPage() {
                     loading="lazy"
                     className="max-h-10 w-auto object-contain grayscale contrast-125"
                   />
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -390,10 +397,12 @@ export function ChiSonoPage() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
-              <ClipRevealImage
-                src={MEDIA.hairSpa}
-                alt="Salone multisensoriale Total Emotion 2016 a Gallarate progettato da Barbara Rigolio"
-                aspectClassName="aspect-[16/10]"
+              <EditorialCollage
+                primarySrc={MEDIA.hairSpa}
+                primaryAlt="Salone multisensoriale Total Emotion 2016 a Gallarate progettato da Barbara Rigolio"
+                secondarySrc={mediaUrl('Galleria04.jpg')}
+                secondaryAlt="Luce naturale e taglio sartoriale nel salone Total Emotion"
+                label="ARCHITETTURA BARBARA RIGOLIO • 2016"
               />
             </div>
             <div className="lg:col-span-6 space-y-5">
@@ -424,32 +433,37 @@ export function ChiSonoPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {THREE_PILLARS.map((pillar, idx) => (
-              <article
-                key={pillar.num}
-                className="border border-[#B08A4F]/30 bg-[#FDFBF7] flex flex-col"
-              >
-                <ClipRevealImage
-                  src={pillar.image}
-                  alt={pillar.alt}
-                  aspectClassName="aspect-[4/3]"
-                  delay={idx * 0.08}
-                  bwToColor
-                />
-                <div className="p-7 flex-1 flex flex-col">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-editorial text-4xl text-[#B08A4F]">{pillar.num}</span>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-[#8F6C35]">
-                      {pillar.subtitle}
-                    </span>
+            {THREE_PILLARS.map((pillar, idx) => {
+              const styles = ['wipe-right', 'curtain-up', 'wipe-left'] as const;
+              return (
+                <article
+                  key={pillar.num}
+                  className="border border-[#B08A4F]/30 bg-[#FDFBF7] flex flex-col"
+                >
+                  <ClipRevealImage
+                    src={pillar.image}
+                    alt={pillar.alt}
+                    aspectClassName="aspect-[4/3]"
+                    revealStyle={styles[idx % styles.length]}
+                    parallax
+                    delay={idx * 0.08}
+                    bwToColor
+                  />
+                  <div className="p-7 flex-1 flex flex-col">
+                    <div className="flex items-baseline justify-between">
+                      <span className="font-editorial text-4xl text-[#B08A4F]">{pillar.num}</span>
+                      <span className="text-[10px] uppercase tracking-[0.22em] text-[#8F6C35]">
+                        {pillar.subtitle}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-editorial text-2xl sm:text-3xl text-[#1C130C]">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#46382B]">{pillar.text}</p>
                   </div>
-                  <h3 className="mt-3 font-editorial text-2xl sm:text-3xl text-[#1C130C]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#46382B]">{pillar.text}</p>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -97,7 +97,22 @@ export function MaskedReveal({
   );
 }
 
-/** Clip-path reveal + internal zoom-out for editorial photography */
+export type RevealStyle =
+  | 'curtain-up'
+  | 'curtain-down'
+  | 'wipe-left'
+  | 'wipe-right'
+  | 'center-split';
+
+const CLIP_INITIAL: Record<RevealStyle, string> = {
+  'curtain-up': 'inset(100% 0% 0% 0%)',
+  'curtain-down': 'inset(0% 0% 100% 0%)',
+  'wipe-left': 'inset(0% 0% 0% 100%)',
+  'wipe-right': 'inset(0% 100% 0% 0%)',
+  'center-split': 'inset(12% 8% 12% 8%)',
+};
+
+/** Clip-path reveal + internal zoom-out + optional scroll parallax for editorial photography */
 export function ClipRevealImage({
   src,
   alt,
@@ -108,6 +123,8 @@ export function ClipRevealImage({
   priority = false,
   delay = 0,
   caption,
+  revealStyle = 'curtain-up',
+  parallax = false,
 }: {
   src: string;
   alt: string;
@@ -118,31 +135,46 @@ export function ClipRevealImage({
   priority?: boolean;
   delay?: number;
   caption?: string;
+  revealStyle?: RevealStyle;
+  parallax?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <figure className={`group relative overflow-hidden bg-[#E9DFCE] ${className}`}>
+    <figure ref={ref} className={`group relative ${className}`}>
       <motion.div
-        initial={prefersReduced ? false : { clipPath: 'inset(10% 0% 10% 0%)', opacity: 0.4 }}
+        initial={prefersReduced ? false : { clipPath: CLIP_INITIAL[revealStyle], opacity: 0.45 }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
         viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative w-full overflow-hidden ${aspectClassName}`}
+        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={`relative w-full overflow-hidden bg-[#E9DFCE] ${aspectClassName}`}
       >
-        <motion.img
-          src={src}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          initial={prefersReduced ? false : { scale: 1.09 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 1.05, delay, ease: [0.22, 1, 0.36, 1] }}
-          className={`h-full w-full object-cover ${
-            bwToColor ? 'editorial-bw' : 'transition-transform duration-700 group-hover:scale-[1.03]'
-          } ${imgClassName}`}
-        />
+        <motion.div
+          style={prefersReduced || !parallax ? undefined : { y: parallaxY }}
+          className="h-full w-full"
+        >
+          <motion.img
+            src={src}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            initial={prefersReduced ? false : { scale: parallax ? 1.14 : 1.09 }}
+            whileInView={{ scale: parallax ? 1.08 : 1 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 1.05, delay, ease: [0.22, 1, 0.36, 1] }}
+            className={`h-full w-full object-cover ${
+              bwToColor
+                ? 'editorial-bw'
+                : 'transition-transform duration-700 group-hover:scale-[1.04]'
+            } ${imgClassName}`}
+          />
+        </motion.div>
       </motion.div>
       {caption && (
         <figcaption className="mt-3 text-xs tracking-wide text-[#5C4B3B] font-editorial italic text-base">
@@ -150,6 +182,73 @@ export function ClipRevealImage({
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/** Asymmetric overlapping two-photo editorial collage with opposing entrance & scroll parallax */
+export function EditorialCollage({
+  primarySrc,
+  primaryAlt,
+  secondarySrc,
+  secondaryAlt,
+  label,
+}: {
+  primarySrc: string;
+  primaryAlt: string;
+  secondarySrc: string;
+  secondaryAlt: string;
+  label?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
+  const yPrimary = useTransform(scrollYProgress, [0, 1], ['4%', '-5%']);
+  const ySecondary = useTransform(scrollYProgress, [0, 1], ['-6%', '7%']);
+
+  return (
+    <div ref={containerRef} className="relative pb-12 sm:pb-16 pr-6 sm:pr-12">
+      <motion.div
+        style={prefersReduced ? undefined : { y: yPrimary }}
+        initial={prefersReduced ? false : { opacity: 0, x: -24 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="w-[84%]"
+      >
+        <ClipRevealImage
+          src={primarySrc}
+          alt={primaryAlt}
+          aspectClassName="aspect-[16/11]"
+          revealStyle="wipe-right"
+        />
+      </motion.div>
+
+      <motion.div
+        style={prefersReduced ? undefined : { y: ySecondary }}
+        initial={prefersReduced ? false : { opacity: 0, x: 28, y: 18 }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        className="relative -mt-16 sm:-mt-24 ml-auto w-[54%] border-4 border-[#F3ECDF] shadow-2xl"
+      >
+        <ClipRevealImage
+          src={secondarySrc}
+          alt={secondaryAlt}
+          aspectClassName="aspect-[4/5]"
+          revealStyle="curtain-up"
+          bwToColor
+        />
+      </motion.div>
+
+      {label && (
+        <span className="mt-2 inline-block text-[10px] uppercase tracking-[0.24em] text-[#8F6C35]">
+          {label}
+        </span>
+      )}
+    </div>
   );
 }
 

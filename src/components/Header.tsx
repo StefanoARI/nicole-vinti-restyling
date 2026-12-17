@@ -54,7 +54,7 @@ export function Header() {
               alt="Logo Nicole Vinti"
               className={`transition-all duration-300 w-auto shrink-0 ${scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'}`}
             />
-            <div className="hidden sm:flex flex-col leading-none">
+            <div className="hidden md:flex flex-col leading-none">
               <span className="font-editorial text-xl sm:text-2xl tracking-wide text-[#1C130C] group-hover:text-[#8F6C35] transition-colors">
                 {SITE_INFO.brandName}
               </span>
@@ -156,7 +156,7 @@ export function Header() {
             <div className="relative z-10 flex items-center justify-between px-6 py-5 border-b border-[#B08A4F]/25">
               <div className="flex items-center gap-3">
                 <img src={MEDIA.logoGoldSvg} alt="" className="h-9 w-auto" />
-                <span className="font-editorial text-xl tracking-wide text-[#F6F1E7]">
+                <span className="hidden md:inline font-editorial text-xl tracking-wide text-[#F6F1E7]">
                   {SITE_INFO.brandName}
                 </span>
               </div>

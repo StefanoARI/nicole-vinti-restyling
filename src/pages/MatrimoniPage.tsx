@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Calendar, Clock, Sparkles } from 'lucide-react';
-import { MEDIA } from '../data/media';
+import { MEDIA, mediaUrl } from '../data/media';
 import { WEDDING_FAQS } from '../data/faqs';
 import { NAV_ROUTES, SITE_INFO } from '../data/site';
 import { usePageTransition } from '../context/usePageTransition';
@@ -177,6 +177,8 @@ export function MatrimoniPage() {
                 src={MEDIA.brides[0].src}
                 alt={MEDIA.brides[0].alt}
                 aspectClassName="aspect-[4/5]"
+                revealStyle="wipe-left"
+                parallax
                 priority
               />
             </div>
@@ -244,8 +246,8 @@ export function MatrimoniPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <VideoReelPanel
-                posterSrc={MEDIA.brides[0].src}
-                posterAlt={MEDIA.brides[0].alt}
+                posterSrc={MEDIA.brides[2].src}
+                posterAlt={MEDIA.brides[2].alt}
                 durationLabel="HAUTE COUTURE"
                 badgeLabel="ATELIER SPOSA"
                 videoSrc={MEDIA.videos.sposaHauteCouture}
@@ -255,14 +257,38 @@ export function MatrimoniPage() {
               />
             </div>
             <div className="lg:col-span-7 grid grid-cols-2 gap-5">
-              {MEDIA.brides.map((b, i) => (
-                <ClipRevealImage
-                  key={b.src}
-                  src={b.src}
-                  alt={b.alt}
-                  aspectClassName="aspect-[3/4]"
-                  delay={i * 0.06}
-                />
+              {[
+                {
+                  src: mediaUrl('Galleria01.jpg'),
+                  alt: 'Acconciatura sposa con chignon morbido e ciocche sul viso',
+                  style: 'wipe-right' as const,
+                },
+                {
+                  src: mediaUrl('Galleria02.jpg'),
+                  alt: 'Raccolto cerimonia con intreccio sartoriale',
+                  style: 'curtain-up' as const,
+                },
+                {
+                  src: mediaUrl('Galleria07.jpg'),
+                  alt: 'Raccolto sposa classico rivisitato in chiave contemporanea',
+                  style: 'curtain-down' as const,
+                },
+                {
+                  src: mediaUrl('Galleria10.jpg'),
+                  alt: 'Acconciatura sposa con onde vintage glamour a lunga tenuta',
+                  style: 'wipe-left' as const,
+                },
+              ].map((b, i) => (
+                <div key={b.src} className={i % 2 === 1 ? 'sm:mt-6' : ''}>
+                  <ClipRevealImage
+                    src={b.src}
+                    alt={b.alt}
+                    aspectClassName="aspect-[3/4]"
+                    revealStyle={b.style}
+                    parallax
+                    delay={i * 0.08}
+                  />
+                </div>
               ))}
             </div>
           </div>

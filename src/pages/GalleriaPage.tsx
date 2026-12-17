@@ -128,48 +128,68 @@ export function GalleriaPage() {
             className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
           >
             <AnimatePresence mode="popLayout">
-              {filteredItems.map((item, idx) => (
-                <motion.figure
-                  key={item.id}
-                  layout={!prefersReduced}
-                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3 }}
-                  className="break-inside-avoid group"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    aria-label={`Apri immagine in anteprima: ${item.caption}`}
-                    className="relative block w-full overflow-hidden border border-[#B08A4F]/30 bg-[#E9DFCE] text-left"
+              {filteredItems.map((item, idx) => {
+                const clipVariants = [
+                  'inset(14% 0% 0% 0%)',
+                  'inset(0% 12% 0% 0%)',
+                  'inset(0% 0% 14% 0%)',
+                ];
+                return (
+                  <motion.figure
+                    key={item.id}
+                    layout={!prefersReduced}
+                    initial={
+                      prefersReduced
+                        ? false
+                        : { opacity: 0.3, clipPath: clipVariants[idx % clipVariants.length] }
+                    }
+                    whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+                    viewport={{ once: true, amount: 'some' }}
+                    exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: (idx % 3) * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="break-inside-avoid group"
                   >
-                    <img
-                      src={item.src}
-                      alt={item.alt}
-                      loading="lazy"
-                      className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    {/* Hover VEDI badge */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center bg-[#1C130C]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(idx)}
+                      aria-label={`Apri immagine in anteprima: ${item.caption}`}
+                      className="relative block w-full overflow-hidden border border-[#B08A4F]/30 bg-[#E9DFCE] text-left"
                     >
-                      <span className="rounded-full bg-[#F6F1E7] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#1C130C] shadow-lg">
-                        Vedi
+                      <motion.img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        initial={prefersReduced ? false : { scale: 1.07 }}
+                        whileInView={{ scale: 1 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      {/* Hover VEDI badge */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-center bg-[#1C130C]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      >
+                        <span className="rounded-full bg-[#F6F1E7] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#1C130C] shadow-lg">
+                          Vedi
+                        </span>
+                      </div>
+                    </button>
+                    <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                      <span className="font-editorial italic text-lg text-[#1C130C]">
+                        {item.caption}
                       </span>
-                    </div>
-                  </button>
-                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
-                    <span className="font-editorial italic text-lg text-[#1C130C]">
-                      {item.caption}
-                    </span>
-                    <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[#8F6C35]">
-                      {item.category}
-                    </span>
-                  </figcaption>
-                </motion.figure>
-              ))}
+                      <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] text-[#8F6C35]">
+                        {item.category}
+                      </span>
+                    </figcaption>
+                  </motion.figure>
+                );
+              })}
             </AnimatePresence>
           </motion.div>
         </div>
