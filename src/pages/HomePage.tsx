@@ -233,23 +233,6 @@ export function HomePage() {
                 >
                   <span>Esplora i Servizi</span>
                 </TransitionLink>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const isMobile =
-                      typeof window !== 'undefined' && window.innerWidth < 768;
-                    setActiveServiceReel({
-                      title: 'Showreel Atelier — Nicole Vinti',
-                      videoSrc: isMobile ? MEDIA.videos.heroMobile : MEDIA.videos.heroDesktop,
-                      aspectClass: isMobile ? 'aspect-[9/16]' : 'aspect-video',
-                    });
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#B08A4F] bg-[#FDFBF7]/85 backdrop-blur-sm px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#8F6C35] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
-                >
-                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <span>Showreel</span>
-                </button>
               </div>
             </div>
 
