@@ -24,17 +24,17 @@ const BOUTIQUE_PILLARS = [
   {
     num: '01',
     title: 'Capi Unici & Sartorialità',
-    text: 'Capsule collection di atelier indipendenti e tessitori italiani ed europei: sete pure, cashmere pettinato e lini naturali in esemplari numerati.',
+    text: 'Atelier indipendenti, sete pure, cashmere pettinato e lini naturali numerati.',
   },
   {
     num: '02',
     title: 'Consulenza Privata',
-    text: 'Seduta riservata dedicata allo studio di colori e proporzioni per abbinare con coerenza taglio capelli, trucco e caduta del tessuto.',
+    text: 'Colori e proporzioni per armonizzare capelli, trucco e caduta del tessuto.',
   },
   {
     num: '03',
     title: 'Prova Riservata in Atelier',
-    text: 'Tempo disteso, calma e privacy assoluta sotto luci calibrate sui colori reali e davanti a specchi a figura intera.',
+    text: 'Luci calibrate sui colori reali e specchi a figura intera.',
   },
 ];
 
@@ -42,22 +42,22 @@ const PROVA_PHASES = [
   {
     step: '01',
     title: 'Colloquio Iniziale',
-    text: 'Ascoltiamo l’occasione d’uso, i colori che ti illuminano e il modo in cui desideri sentirti nel tuo abito.',
+    text: 'Ascoltiamo occasione, palette ed esigenze personali.',
   },
   {
     step: '02',
     title: 'Selezione Capi Dedicata',
-    text: 'La selezione viene preparata prima del tuo arrivo, con la sala prove riservata in esclusiva.',
+    text: 'Capi preparati prima dell’arrivo in sala prove riservata.',
   },
   {
     step: '03',
     title: 'Prova Privata in Sala',
-    text: 'Ti accompagnano consulente d’immagine, hairstylist e sarta per verificare caduta, proporzioni e dettagli sartoriali.',
+    text: 'Con consulente d’immagine, hairstylist e sarta.',
   },
   {
     step: '04',
     title: 'Total Look Completo',
-    text: 'Completiamo l’insieme coordinando accessori, calzature e acconciatura in piena armonia.',
+    text: 'Abito, accessori, calzature e acconciatura coordinata.',
   },
 ];
 
@@ -91,10 +91,9 @@ export function AbbigliamentoPage() {
                   Boutique Abbigliamento Sartoriale a Gallarate
                 </h1>
               </MaskedReveal>
-              <p className="text-base sm:text-lg leading-relaxed text-[#46382B] max-w-xl">
-                Una selezione curata personalmente da Nicole Vinti di abiti sartoriali donna,
-                tessuti nobili e capi in edizione limitata, lontano dalla moda in serie. I capi si
-                provano esclusivamente in atelier su appuntamento.
+              <p className="text-base sm:text-lg leading-relaxed text-[#46382B] max-w-lg">
+                Abiti sartoriali donna in tessuti nobili ed edizione limitata, curati da Nicole.
+                Solo prova privata in atelier.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">

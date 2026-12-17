@@ -67,10 +67,9 @@ export function ServiziPage() {
                 I Nostri Servizi & Hair SPA
               </h1>
             </MaskedReveal>
-            <p className="text-base sm:text-lg leading-relaxed text-[#46382B] max-w-2xl">
-              Benessere, rituali sensoriali e rigenerazione della fibra capillare dove l’alta moda
-              incontra la cura olistica. Ogni servizio è pensato con trasparenza su tempi e costi
-              indicativi.
+            <p className="text-base sm:text-lg leading-relaxed text-[#46382B] max-w-xl">
+              Rituali sensoriali e alta moda capillare con trasparenza su prezzi indicativi e
+              tempi.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -104,10 +103,8 @@ export function ServiziPage() {
               <strong className="uppercase tracking-[0.16em] text-xs text-[#8F6C35] mr-2">
                 Nota organizzazione:
               </strong>
-              Le durate indicate sono variabili in base alle necessità individuali e alla struttura
-              dei capelli; la durata totale dell’appuntamento si calcola sommando i singoli servizi.
-              Tutti i servizi di Extension & Infoltimento (Cheratina, Trimmer e Microlinea) sono su
-              preventivo con durata variabile e sempre preceduti da consulenza dedicata.
+              Durate variabili in base ai capelli; la durata totale si calcola sommando i singoli
+              servizi. Extension & Infoltimento sempre su preventivo e consulenza dedicata.
             </div>
           </div>
         </div>

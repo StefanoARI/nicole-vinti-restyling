@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll } from 'motion/react';
 import { Check } from 'lucide-react';
 import { MEDIA } from '../data/media';
 import { NAV_ROUTES } from '../data/site';
@@ -18,39 +18,34 @@ import { FinalCta } from '../components/FinalCta';
 const TIMELINE_EVENTS = [
   {
     year: '1987',
-    title: 'Debutto — Le Origini a Busto Arsizio',
-    description:
-      'Nasce il primo atelier fondato su ascolto, dialogo e consulenza su misura, lontano dai ritmi standardizzati.',
+    title: 'Debutto — Busto Arsizio',
+    description: 'Primo atelier fondato su ascolto e consulenza su misura.',
   },
   {
     year: 'Habia',
-    title: 'Habia Accademia — Trainer Tutor & Assessor',
-    description:
-      'Docenze e formazione accreditata in Italia e all’estero, trasmettendo rigore tecnico e sensibilità estetica alle nuove generazioni di stylist.',
+    title: 'Habia Accademia — Trainer & Assessor',
+    description: 'Docenze accreditate in Italia e all’estero.',
   },
   {
     year: 'Palchi',
-    title: 'Grandi Palchi — Sanremo, X-Factor e Venezia',
-    description:
-      'Dalle dirette televisive di Festival di Sanremo e X-Factor al World Wide Hair Tour a Venezia tra performance e look iconici.',
+    title: 'Sanremo, X-Factor & Venezia',
+    description: 'Dirette televisive e World Wide Hair Tour a Venezia.',
   },
   {
     year: '2000',
-    title: 'Gallarate — Vis à Vis e Concept Total Look (2013)',
-    description:
-      'Apertura di Vis à Vis a Gallarate e nel 2013 nascita del primo Concept Total Look italiano ispirato al motto "il piacere di piacersi".',
+    title: 'Gallarate — Vis à Vis & Total Look (2013)',
+    description: 'Il primo Concept Total Look italiano: "il piacere di piacersi".',
   },
   {
     year: '2002',
-    title: 'Londra — 1° Premio per l’Italia al Salone Internazionale',
-    description:
-      'Prima classificata al Global Hair Design di Londra, affiancata da creazioni artistiche e acconciature d’arte anche per cavalli purosangue.',
+    title: 'Londra — 1° Premio Global Hair Design',
+    description: 'Primo premio per l’Italia al Salone Internazionale di Londra.',
   },
   {
     year: '2014',
     title: 'Roma, Parigi & Uzbekistan — Avant Garde',
     description:
-      'Premiata all’Italian Hairdressing Award a Roma (Villa Miani), ingresso in Intercoiffure Mondial a Parigi e masterclass in Uzbekistan con Carlo Baj.',
+      'Italian Hairdressing Award (Villa Miani), Intercoiffure Parigi e masterclass con Carlo Baj.',
   },
 ];
 
@@ -58,24 +53,24 @@ const THREE_PILLARS = [
   {
     num: '01',
     title: 'La Bellezza Parte da Dentro',
-    subtitle: 'Comprensione psicologica',
-    text: 'Ascolto attento dello stile di vita, dei ritmi quotidiani e dei desideri profondi prima ancora di impugnare le forbici.',
+    subtitle: 'Ascolto',
+    text: 'Stile di vita e desideri prima delle forbici.',
     image: MEDIA.chiSono.ascoltoConsulenza,
     alt: 'Consulenza iniziale e ascolto della cliente nel salone Nicole Vinti',
   },
   {
     num: '02',
     title: 'Geometrie Auree & Volumi',
-    subtitle: 'Architettura fisionomica',
-    text: 'Studio di lineamenti, proporzioni, colore dell’iride e sottotono dell’incarnato per calibrare taglio, volumi e sfumature di luce.',
+    subtitle: 'Fisionomia',
+    text: 'Lineamenti, proporzioni, iride e incarnato per taglio e sfumature.',
     image: MEDIA.chiSono.analisiFisionomica,
     alt: 'Analisi fisionomica e studio delle proporzioni di taglio e colore',
   },
   {
     num: '03',
     title: 'Alchimia e Rispetto della Fibra',
-    subtitle: 'Rigore tecnico e chimico',
-    text: 'Protocolli mirati e personalizzati con ricostruzione molecolare Olaplex, collagene e cheratina per preservare integrità e lucentezza.',
+    subtitle: 'Rigore tecnico',
+    text: 'Protocolli mirati con Olaplex, collagene e cheratina.',
     image: MEDIA.chiSono.risultati,
     alt: 'Risultato di taglio sartoriale e fibra capillare luminosa Nicole Vinti',
   },
@@ -85,71 +80,60 @@ const METODO_FASI = [
   {
     num: '01',
     title: 'Accoglienza Sensoriale',
-    detail:
-      'Ingresso nel salone tra luci calde, acustica ovattata e un tempo dedicato senza frenesia.',
+    detail: 'Luci calde, acustica ovattata e tempo dedicato senza frenesia.',
   },
   {
     num: '02',
-    title: 'Analisi Morfologica e Armocromatica',
-    detail:
-      'Osservazione di ovale, postura, incarnato, iride e caduta naturale dei capelli.',
+    title: 'Analisi Morfologica & Armocromatica',
+    detail: 'Ovale, postura, incarnato, iride e caduta naturale dei capelli.',
   },
   {
     num: '03',
     title: 'Progettazione Sartoriale',
-    detail:
-      'Definizione condivisa di taglio, geometrie di volume, effetti luce e rituali Hair SPA.',
+    detail: 'Taglio, volumi, effetti luce e rituali Hair SPA su misura.',
   },
   {
     num: '04',
     title: 'Esecuzione Tecnica',
-    detail:
-      'Lavorazione millimetrica a forbice, schiariture calibrate e protocolli protettivi per la fibra.',
+    detail: 'Scolpitura a forbice, schiariture calibrate e protezione della fibra.',
   },
   {
     num: '05',
-    title: 'Consigli di Mantenimento a Casa',
-    detail:
-      'Indicazioni pratiche e semplici per gestire forma, lucentezza e piega nella quotidianità.',
+    title: 'Mantenimento a Casa',
+    detail: 'Gestione semplice di forma, lucentezza e piega quotidiana.',
   },
 ];
 
 const PALMARES_FULL = [
   {
     place: 'ROMA · VILLA MIANI',
-    title: 'Italian Hairdressing Award — Avant-Garde',
-    description:
-      'Riconoscimento nazionale per la ricerca stilistica e l’alta tecnica sartoriale applicata alle forme contemporanee e sposa.',
+    title: 'Italian Hairdressing Award',
+    description: 'Premio Avant-Garde per ricerca stilistica e tecnica sartoriale.',
   },
   {
-    place: 'LONDRA · SALONE INTERNAZIONALE',
+    place: 'LONDRA',
     title: '1° Classificato Global Hair Design',
-    description:
-      'Primo premio per l’Italia sul palcoscenico internazionale di Londra, tra creatività, proporzione e controllo del volume.',
+    description: 'Primo premio per l’Italia al Salone Internazionale di Londra.',
   },
   {
-    place: 'PARIGI · MONDIAL',
-    title: 'ICD Intercoiffure Mondial — Membro Selezionato',
-    description:
-      'Ingresso nella prestigiosa associazione internazionale parigina che riunisce l’eccellenza mondiale dell’haute coiffure.',
+    place: 'PARIGI',
+    title: 'ICD Intercoiffure Mondial',
+    description: 'Membro selezionato dell’eccellenza mondiale dell’haute coiffure.',
   },
   {
-    place: 'MILANO & PARIGI · RUNWAY',
-    title: 'Backstage Alta Moda',
-    description:
-      'Lavoro nel dietro le quinte delle sfilate tra Milano e Parigi per Balmain (Primavera 2014), Philipp Plein, Costume National, Mangano e Anton Giulio Grande.',
+    place: 'MILANO & PARIGI',
+    title: 'Runway Backstage Haute Couture',
+    description: 'Balmain (2014), Philipp Plein, Costume National, Mangano e Anton Giulio Grande.',
   },
   {
-    place: 'ITALIA · MUSICA & MEDIA',
+    place: 'ITALIA',
     title: 'Festival di Sanremo',
-    description:
-      'Hair stylist per cantanti e celebrities durante la settimana del Festival tra prove, red carpet e dirette.',
+    description: 'Stylist per cantanti e celebrities tra prove, red carpet e dirette.',
   },
   {
-    place: 'SKY ITALIA · TELEVISIONE',
+    place: 'SKY ITALIA',
     title: 'X-Factor & Talent Show',
-    description:
-      'Trasformazioni d’immagine dal vivo e styling televisivo per i protagonisti dei live show.',
+    description: 'Live show makeover e styling televisivo dal vivo.',
   },
 ];
 
@@ -234,56 +218,46 @@ export function ChiSonoPage() {
         </div>
       </section>
 
-      {/* 2. STORIA IN PRIMA PERSONA & SCHEDA */}
-      <section className="py-20 bg-[#FDFBF7] border-y border-[#B08A4F]/25">
+      {/* 2. STORIA IN PRIMA PERSONA & SCHEDA ESSENZIALE */}
+      <section className="py-16 sm:py-20 bg-[#FDFBF7] border-y border-[#B08A4F]/25">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
               <EditorialEyebrow>IN PRIMA PERSONA</EditorialEyebrow>
               <h2 className="font-editorial italic text-3xl sm:text-5xl leading-tight text-[#1C130C]">
                 “I capelli non sono un dettaglio esterno: sono l’estensione naturale di chi sei.”
               </h2>
-              <p className="text-base leading-relaxed text-[#46382B]">
-                Fin da giovanissima la mia curiosità si è rivolta verso l’equilibrio delle forme,
-                le proporzioni del volto e la bellezza autentica delle persone. Nel 1987 ho aperto
-                il mio primo salone a Busto Arsizio, concependolo da subito come uno spazio intimo
-                di cura sartoriale.
-              </p>
-              <p className="text-base leading-relaxed text-[#46382B]">
-                Nel tempo ho costruito un metodo personale che unisce geometria del taglio, studio
-                dei lineamenti e alchimia cosmetica: ogni scelta nasce dall’ascolto per restituire
-                armonia, leggerezza e facilità di gestione quotidiana.
+              <p className="text-base leading-relaxed text-[#46382B] max-w-2xl">
+                Dal primo salone nel 1987 a Busto Arsizio a un metodo che unisce geometria del
+                taglio, studio dei lineamenti e alchimia cosmetica.
               </p>
             </div>
 
-            <div className="lg:col-span-5 border border-[#B08A4F]/40 bg-[#F3ECDF] p-7 sm:p-9 space-y-5">
+            <div className="lg:col-span-5 border border-[#B08A4F]/40 bg-[#F3ECDF] p-6 sm:p-8 space-y-4">
               <div className="flex items-start gap-3">
-                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
+                  <Check className="h-3 w-3" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
                     Ruolo
                   </p>
-                  <p className="mt-1 font-editorial text-2xl text-[#1C130C]">
+                  <p className="font-editorial text-2xl text-[#1C130C]">
                     Fondatrice, Hairstylist & Consulente d’Immagine
                   </p>
                 </div>
               </div>
-
               <div className="h-px bg-[#B08A4F]/25" />
-
               <div className="flex items-start gap-3">
-                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#B08A4F] text-[#8F6C35]">
+                  <Check className="h-3 w-3" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#8F6C35]">
                     Filosofia
                   </p>
-                  <p className="mt-1 text-sm sm:text-base leading-relaxed text-[#46382B]">
-                    Ogni volto racchiude un equilibrio unico da ascoltare e rivelare, oltre le mode
-                    passeggere.
+                  <p className="text-sm text-[#46382B]">
+                    Ogni volto racchiude un equilibrio unico da ascoltare e rivelare.
                   </p>
                 </div>
               </div>
@@ -468,79 +442,83 @@ export function ChiSonoPage() {
         </div>
       </section>
 
-      {/* 7. IL METODO VINTI (5 FASI INTERATTIVE) */}
+      {/* 7. IL METODO VINTI (SELETTORE CINETICO IN 5 FASI) */}
       <section className="py-20 sm:py-24 bg-[#E9DFCE] border-y border-[#B08A4F]/30">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="max-w-3xl mb-12">
-            <EditorialEyebrow>IL METODO VINTI</EditorialEyebrow>
-            <h2 className="mt-4 font-editorial text-4xl sm:text-5xl text-[#1C130C]">
-              Il Percorso in 5 Fasi
-            </h2>
-          </div>
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <EditorialEyebrow>IL METODO VINTI</EditorialEyebrow>
+              <h2 className="mt-4 font-editorial text-4xl sm:text-5xl text-[#1C130C]">
+                Il Percorso in 5 Fasi
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-3">
+            <div className="flex flex-wrap gap-2">
               {METODO_FASI.map((fase, idx) => {
                 const active = activePhase === idx;
                 return (
-                  <motion.button
+                  <button
                     key={fase.num}
                     type="button"
                     onClick={() => setActivePhase(idx)}
-                    onViewportEnter={() => setActivePhase(idx)}
-                    viewport={{ amount: 0.7 }}
-                    className={`w-full text-left border p-5 sm:p-6 transition-all duration-300 ${
+                    className={`relative rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
                       active
-                        ? 'bg-[#1C130C] border-[#1C130C] text-[#F6F1E7]'
-                        : 'bg-[#FDFBF7] border-[#B08A4F]/35 text-[#1C130C] hover:border-[#1C130C]'
+                        ? 'text-[#F6F1E7]'
+                        : 'border border-[#B08A4F]/45 bg-[#FDFBF7] text-[#1C130C] hover:border-[#1C130C]'
                     }`}
                   >
-                    <div className="flex items-baseline gap-4">
-                      <span
-                        className={`font-editorial text-2xl ${
-                          active ? 'text-[#C8A56C]' : 'text-[#B08A4F]'
-                        }`}
-                      >
-                        {fase.num}
-                      </span>
-                      <div>
-                        <h3 className="text-sm sm:text-base font-bold uppercase tracking-[0.16em]">
-                          {fase.title}
-                        </h3>
-                        <p
-                          className={`mt-1.5 text-sm leading-relaxed ${
-                            active ? 'text-[#DCCDB4]' : 'text-[#5C4B3B]'
-                          }`}
-                        >
-                          {fase.detail}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.button>
+                    {active && (
+                      <motion.span
+                        layoutId="metodo-vinti-pill"
+                        transition={{ duration: prefersReduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0 rounded-full bg-[#1C130C]"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {fase.num} · {fase.title.split(' ')[0]}
+                    </span>
+                  </button>
                 );
               })}
             </div>
+          </div>
 
-            <div className="lg:col-span-5 lg:sticky lg:top-28 border border-[#B08A4F]/40 bg-[#FDFBF7] p-8">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#8F6C35]">
-                Fase attiva {METODO_FASI[activePhase].num} / 05
-              </p>
-              <h3 className="mt-3 font-editorial text-3xl sm:text-4xl text-[#1C130C]">
-                {METODO_FASI[activePhase].title}
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-[#46382B]">
-                {METODO_FASI[activePhase].detail}
-              </p>
-              <div className="mt-6 flex gap-1.5">
-                {METODO_FASI.map((f, i) => (
-                  <span
-                    key={f.num}
-                    className={`h-1 flex-1 transition-colors ${
-                      i <= activePhase ? 'bg-[#B08A4F]' : 'bg-[#E9DFCE]'
-                    }`}
-                  />
-                ))}
-              </div>
+          <div className="border border-[#B08A4F]/45 bg-[#FDFBF7] p-8 sm:p-12 overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={METODO_FASI[activePhase].num}
+                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline"
+              >
+                <span className="lg:col-span-2 font-editorial italic text-6xl sm:text-7xl text-[#B08A4F] leading-none">
+                  {METODO_FASI[activePhase].num}
+                </span>
+                <div className="lg:col-span-10 space-y-3">
+                  <h3 className="font-editorial text-3xl sm:text-5xl text-[#1C130C]">
+                    {METODO_FASI[activePhase].title}
+                  </h3>
+                  <p className="text-base sm:text-lg text-[#46382B] max-w-2xl">
+                    {METODO_FASI[activePhase].detail}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8 flex gap-1.5">
+              {METODO_FASI.map((f, i) => (
+                <button
+                  key={f.num}
+                  type="button"
+                  aria-label={`Vai alla fase ${f.num}: ${f.title}`}
+                  onClick={() => setActivePhase(i)}
+                  className={`h-1.5 flex-1 transition-colors ${
+                    i <= activePhase ? 'bg-[#B08A4F]' : 'bg-[#E9DFCE]'
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </div>

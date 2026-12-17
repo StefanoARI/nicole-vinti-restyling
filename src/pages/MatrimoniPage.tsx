@@ -21,44 +21,40 @@ const BRIDAL_JOURNEY = [
   {
     step: '01',
     title: 'Analisi del Viso',
-    description:
-      'Studio attento dei lineamenti, del taglio dell’abito, della scollatura, della silhouette e del posizionamento del velo.',
+    description: 'Lineamenti, taglio dell’abito, scollatura e velo.',
   },
   {
     step: '02',
     title: 'Prove Sposa',
-    description:
-      'Prova dedicata di acconciatura e trucco in salone per verificare insieme tenuta, resa fotografica e comodità.',
+    description: 'Prova acconciatura e trucco, tenuta e resa fotografica.',
   },
   {
     step: '03',
     title: 'Cura dei Capelli',
-    description:
-      'Trattamenti preparatori nei mesi che precedono le nozze: pulizia cute, cheratina e idratazione profonda della fibra.',
+    description: 'Pulizia cute, cheratina e idratazione nei mesi precedenti.',
   },
   {
     step: '04',
     title: 'Il Giorno delle Nozze',
-    description:
-      'Assistenza dedicata a domicilio in location oppure nei saloni di Gallarate e Busto Arsizio per vivere la mattina del sì in serenità.',
+    description: 'Assistenza a domicilio in location o a Gallarate e Busto Arsizio.',
   },
 ];
 
 const THREE_BRIDAL_STEPS = [
   {
     num: '01',
-    title: 'Analisi di Abito, Scollatura e Viso',
-    text: 'Ogni dettaglio della pettinatura nasce in dialogo con la linea dell’abito e i punti luce del volto.',
+    title: 'Abito, Scollatura & Viso',
+    text: 'Pettinatura studiata in dialogo con le linee dell’abito.',
   },
   {
     num: '02',
-    title: 'Prove Acconciatura e Accessori (velo, fermagli)',
-    text: 'Testiamo fissaggio, equilibrio dei volumi e inserimento di velo o fermagli gioiello in ogni angolazione.',
+    title: 'Prove, Velo & Fermagli',
+    text: 'Equilibrio dei volumi e fissaggio in ogni angolazione.',
   },
   {
     num: '03',
     title: 'Serenità la Mattina del Sì',
-    text: 'Tempi calibrati, tenuta duratura e presenza attenta fino agli ultimi ritocchi prima dell’uscita.',
+    text: 'Tenuta duratura fino agli ultimi ritocchi prima dell’uscita.',
   },
 ];
 
@@ -67,36 +63,31 @@ const BRIDAL_SERVICES = [
     name: 'Acconciatura Sposa',
     price: 'Su preventivo',
     duration: 'Consulenza & prove dedicate',
-    description:
-      'Stile personalizzato sui lineamenti e sull’abito, prove incluse e tenuta fino a fine festa.',
+    description: 'Stile su misura su lineamenti e abito, con tenuta fino a fine festa.',
   },
   {
     name: 'Trucco Sposa / Maquillage',
     price: 'da €50',
     duration: '60 minuti',
-    description:
-      'Palette personalizzata su incarnato, abito e orario della cerimonia, ad alta tenuta. Disponibile anche per invitate e testimoni.',
+    description: 'Palette su incarnato e orario, lunga tenuta; anche per invitate e testimoni.',
   },
   {
     name: 'Acconciatura Cerimonia',
     price: 'da €50',
     duration: '60 minuti',
-    description:
-      'Raccolti sartoriali, intrecci, semiraccolti e onde morbide per testimoni, damigelle e invitate.',
+    description: 'Raccolti, intrecci, semiraccolti e onde morbide per cerimonie.',
   },
   {
     name: 'Trattamento Clodè Anti-crespo',
     price: 'da €180',
     duration: 'circa 3 ore',
-    description:
-      'Disciplina la chioma senza alterarne struttura e movimento naturale, proteggendola anche dall’umidità.',
+    description: 'Disciplina naturale della chioma anche in caso di umidità.',
   },
   {
     name: 'Trattamento Lisciante Clode',
     price: 'Su preventivo',
     duration: 'circa 3 ore',
-    description:
-      'Effetto liscio naturale e setoso che dimezza i tempi di piega quotidiana, ideale anche in vista del viaggio di nozze.',
+    description: 'Effetto liscio setoso e pratico anche per il viaggio di nozze.',
   },
 ];
 
@@ -147,10 +138,9 @@ export function MatrimoniPage() {
               <p className="font-editorial italic text-2xl sm:text-3xl text-[#8F6C35]">
                 Acconciature matrimonio su misura per il tuo giorno.
               </p>
-              <p className="text-base leading-relaxed text-[#46382B] max-w-xl">
-                Ogni acconciatura sposa è studiata con attenzione sui lineamenti del volto e sulle
-                linee dell’abito, unendo sensibilità estetica e tecnica sartoriale premiata
-                all’Italian Hairdressing Award Avant-Garde.
+              <p className="text-base leading-relaxed text-[#46382B] max-w-lg">
+                Acconciatura su misura su lineamenti e abito, tecnica premiata all’Italian
+                Hairdressing Award Avant-Garde.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-3">

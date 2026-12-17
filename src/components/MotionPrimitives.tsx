@@ -633,74 +633,98 @@ export function VideoReelPanel({
   );
 }
 
-/** Accessible FAQ Accordion */
+/** Accessible FAQ Accordion with compact expandable mode */
 export function FaqAccordion({
   items,
   idPrefix = 'faq',
+  initialVisibleCount = 4,
 }: {
   items: FaqItem[];
   idPrefix?: string;
+  initialVisibleCount?: number;
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const prefersReduced = useReducedMotion();
 
-  return (
-    <div className="divide-y divide-[#B08A4F]/25 border-y border-[#B08A4F]/25">
-      {items.map((item, idx) => {
-        const isOpen = openIndex === idx;
-        const btnId = `${idPrefix}-btn-${idx}`;
-        const panelId = `${idPrefix}-panel-${idx}`;
+  const hasMore = items.length > initialVisibleCount;
+  const visibleItems = showAll ? items : items.slice(0, initialVisibleCount);
 
-        return (
-          <div key={item.question} className="py-1">
-            <h3>
-              <button
-                id={btnId}
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left group transition-colors"
-              >
-                <span className="flex items-baseline gap-4">
-                  <span className="font-editorial text-lg text-[#B08A4F] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-base sm:text-lg font-medium text-[#1C130C] group-hover:text-[#8F6C35] transition-colors">
-                    {item.question}
-                  </span>
-                </span>
-                <motion.span
-                  animate={{ rotate: isOpen ? 45 : 0 }}
-                  transition={{ duration: prefersReduced ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-[#B08A4F]/40 text-[#1C130C] group-hover:border-[#B08A4F] group-hover:bg-[#B08A4F]/10 transition-colors"
+  return (
+    <div>
+      <div className="divide-y divide-[#B08A4F]/25 border-y border-[#B08A4F]/25">
+        {visibleItems.map((item, idx) => {
+          const isOpen = openIndex === idx;
+          const btnId = `${idPrefix}-btn-${idx}`;
+          const panelId = `${idPrefix}-panel-${idx}`;
+
+          return (
+            <div key={item.question} className="py-0.5">
+              <h3>
+                <button
+                  id={btnId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="flex w-full items-center justify-between gap-6 py-4 text-left group transition-colors"
                 >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                </motion.span>
-              </button>
-            </h3>
-            <motion.div
-              id={panelId}
-              role="region"
-              aria-labelledby={btnId}
-              initial={false}
-              animate={{
-                height: isOpen ? 'auto' : 0,
-                opacity: isOpen ? 1 : 0,
-              }}
-              transition={{
-                duration: prefersReduced ? 0 : 0.34,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="overflow-hidden"
-            >
-              <p className="pb-6 pl-9 pr-4 text-sm sm:text-base leading-relaxed text-[#46382B] max-w-3xl">
-                {item.answer}
-              </p>
-            </motion.div>
-          </div>
-        );
-      })}
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-editorial text-lg text-[#B08A4F] tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-base sm:text-lg font-medium text-[#1C130C] group-hover:text-[#8F6C35] transition-colors">
+                      {item.question}
+                    </span>
+                  </span>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: prefersReduced ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-[#B08A4F]/40 text-[#1C130C] group-hover:border-[#B08A4F] group-hover:bg-[#B08A4F]/10 transition-colors"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </motion.span>
+                </button>
+              </h3>
+              <motion.div
+                id={panelId}
+                role="region"
+                aria-labelledby={btnId}
+                initial={false}
+                animate={{
+                  height: isOpen ? 'auto' : 0,
+                  opacity: isOpen ? 1 : 0,
+                }}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.32,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="overflow-hidden"
+              >
+                <p className="pb-5 pl-9 pr-4 text-sm sm:text-base leading-relaxed text-[#46382B] max-w-3xl">
+                  {item.answer}
+                </p>
+              </motion.div>
+            </div>
+          );
+        })}
+      </div>
+
+      {hasMore && (
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex items-center gap-2 rounded-full border border-[#1C130C]/40 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C130C] hover:bg-[#1C130C] hover:text-[#F6F1E7] transition-colors"
+          >
+            <span>
+              {showAll
+                ? 'Mostra meno domande'
+                : `Mostra tutte le ${items.length} domande`}
+            </span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

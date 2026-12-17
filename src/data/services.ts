@@ -36,8 +36,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'colore',
     name: 'Colore',
     category: 'Colore & Luce',
-    description:
-      'Colorazione personalizzata su ricrescita o lunghezze complete, con nuance calibrate in armonia con incarnato e stile personale.',
+    description: 'Nuance su misura per ricrescita o lunghezze, calibrate sull’incarnato.',
     priceDisplay: 'da €39,00',
     priceMin: 39,
     priceIsFrom: true,
@@ -51,8 +50,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'shatush',
     name: 'Shatush',
     category: 'Colore & Luce',
-    description:
-      'Schiaritura a mano libera con radice naturale, luminosità graduata su lunghezze e punte e ricrescita morbida nel tempo.',
+    description: 'Schiaritura a mano libera, radice naturale e ricrescita morbida.',
     priceDisplay: 'da €100,00',
     priceMin: 100,
     priceIsFrom: true,
@@ -66,8 +64,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'balayage',
     name: 'Balayage',
     category: 'Colore & Luce',
-    description:
-      'Schiariture a cartine con punti luce definiti e intensi anche vicino alla radice, studiati sulla caduta naturale del taglio.',
+    description: 'Schiariture a cartine con punti luce definiti anche vicino alla radice.',
     priceDisplay: 'da €120,00',
     priceMin: 120,
     priceIsFrom: true,
@@ -81,8 +78,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'riflessante-shades',
     name: 'Riflessante Shades',
     category: 'Colore & Luce',
-    description:
-      'Tonalizzazione gloss luminosa per ravvivare i riflessi, neutralizzare toni indesiderati e donare setosità alla fibra.',
+    description: 'Tonalizzazione gloss per riflessi vivi e fibra setosa.',
     priceDisplay: 'In salone',
     priceMin: null,
     priceIsFrom: false,
@@ -98,8 +94,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'olaplex',
     name: 'Olaplex',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Ricostruzione molecolare dei ponti disolfuro che accompagna e protegge i capelli durante schiariture e servizi tecnici.',
+    description: 'Ricostruzione molecolare a protezione delle schiariture.',
     priceDisplay: 'da €30,00',
     priceMin: 30,
     priceIsFrom: true,
@@ -113,8 +108,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'gold-collagene',
     name: 'Trattamento Gold Collagene',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Bagno di vitalità, morbidezza e luminosità ad azione anti-crespo per restituire corpo ed elasticità allo stelo.',
+    description: 'Vitalità, morbidezza, luminosità e azione anti-crespo.',
     priceDisplay: 'da €50,00',
     priceMin: 50,
     priceIsFrom: true,
@@ -128,8 +122,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'immersive',
     name: 'Trattamento Immersive',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Idratazione intensa e ricostruzione profonda della fibra capillare per capelli provati da stress meccanici o termici.',
+    description: 'Idratazione e ricostruzione profonda della fibra.',
     priceDisplay: 'da €50,00',
     priceMin: 50,
     priceIsFrom: true,
@@ -143,8 +136,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'hair-spa-abyssi',
     name: 'Trattamento Hair Spa Abyssi',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Rituale completo per capelli e cuoio capelluto nel sanctum lavatesta, per un profondo relax sensoriale e riequilibrio cutaneo.',
+    description: 'Rituale sensoriale per capelli e cuoio capelluto al lavatesta.',
     priceDisplay: 'da €55,00',
     priceMin: 55,
     priceIsFrom: true,
@@ -158,8 +150,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'clode-anticrespo',
     name: 'Trattamento Clodè Anti-crespo',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Disciplina duratura che elimina l’effetto crespo mantenendo inalterati struttura e movimento naturale del capello.',
+    description: 'Disciplina anti-crespo senza modificare movimento naturale.',
     priceDisplay: 'da €180,00',
     priceMin: 180,
     priceIsFrom: true,
@@ -173,8 +164,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'clode-lisciante',
     name: 'Trattamento Lisciante Clode',
     category: 'Trattamenti & Hair SPA',
-    description:
-      'Liscio naturale e setoso a lunga durata che dimezza i tempi di piega quotidiana rispettando la fibra.',
+    description: 'Liscio naturale setoso con tempi di piega dimezzati.',
     priceDisplay: 'Su preventivo',
     priceMin: null,
     priceIsFrom: false,
@@ -190,8 +180,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'taglio-donna',
     name: 'Taglio Donna',
     category: 'Taglio & Styling',
-    description:
-      'Taglio sartoriale personalizzato su lineamenti e struttura del capello, progettato per risultare facile da gestire a casa.',
+    description: 'Taglio su misura su lineamenti e struttura, facile a casa.',
     priceDisplay: '€45,00',
     priceMin: 45,
     priceIsFrom: false,
@@ -205,8 +194,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'taglio-uomo',
     name: 'Taglio Uomo',
     category: 'Taglio & Styling',
-    description:
-      'Esecuzione combinata a forbice e macchinetta con finiture di precisione, in stile classico, moderno o sfumato.',
+    description: 'Forbice e macchinetta, classico, moderno o sfumato.',
     priceDisplay: '€26,00',
     priceMin: 26,
     priceIsFrom: false,
@@ -218,8 +206,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'piega',
     name: 'Piega',
     category: 'Taglio & Styling',
-    description:
-      'Piega liscia setosa oppure onde morbide e voluminose costruite per valorizzare taglio, luce e proporzioni del viso.',
+    description: 'Piega liscia setosa oppure onde morbide e voluminose.',
     priceDisplay: 'da €28,00',
     priceMin: 28,
     priceIsFrom: true,
@@ -235,8 +222,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'extension-cheratina',
     name: 'Extension Cheratina',
     category: 'Extension & Infoltimento',
-    description:
-      'Allungamento e infoltimento con ciocche fissate alla cheratina per un risultato impercettibile e sempre su consulenza dedicata.',
+    description: 'Allungamento e infoltimento impercettibile su consulenza dedicata.',
     priceDisplay: 'Su preventivo',
     priceMin: null,
     priceIsFrom: false,
@@ -250,8 +236,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'extension-trimmer',
     name: 'Extension Trimmer',
     category: 'Extension & Infoltimento',
-    description:
-      'Infoltimento delicato per capelli sottili, fragili o diradati mediante polimero di origine naturale: "extension curative" su consulenza.',
+    description: 'Infoltimento naturale curativo per capelli sottili o fragili, su consulenza.',
     priceDisplay: 'Su preventivo',
     priceMin: null,
     priceIsFrom: false,
@@ -265,8 +250,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'microlinea',
     name: 'Microlinea',
     category: 'Extension & Infoltimento',
-    description:
-      'Infoltimento della zona superiore della testa con struttura leggera integrata, personalizzata in lunghezza, colore e taglio.',
+    description: 'Infoltimento leggero zona superiore su misura, su consulenza.',
     priceDisplay: 'Su preventivo',
     priceMin: null,
     priceIsFrom: false,
@@ -282,8 +266,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'acconciatura-sposa',
     name: 'Acconciatura Sposa',
     category: 'Eventi & Sposa',
-    description:
-      'Consulenza dedicata, armonia con abito e lineamenti, prove incluse e tenuta duratura per tutto il giorno delle nozze.',
+    description: 'Consulenza, prove e tenuta duratura in armonia con l’abito.',
     priceDisplay: 'Su preventivo',
     priceMin: null,
     priceIsFrom: false,
@@ -297,8 +280,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'acconciatura-eventi',
     name: 'Acconciatura Eventi',
     category: 'Eventi & Sposa',
-    description:
-      'Raccolti sartoriali, intrecci, semiraccolti e onde strutturate per cerimonie, gala e invitate.',
+    description: 'Raccolti, intrecci, semiraccolti e onde strutturate.',
     priceDisplay: 'da €50,00',
     priceMin: 50,
     priceIsFrom: true,
@@ -312,8 +294,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'maquillage',
     name: 'Maquillage',
     category: 'Eventi & Sposa',
-    description:
-      'Trucco personalizzato su incarnato, orario e stile dell’abito per eventi, cerimonie e servizio sposa.',
+    description: 'Trucco personalizzato per eventi e cerimonie.',
     priceDisplay: 'da €50,00',
     priceMin: 50,
     priceIsFrom: true,

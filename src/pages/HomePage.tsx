@@ -25,17 +25,17 @@ const PASSAGGI = [
   {
     num: '01',
     title: 'DIAGNOSI E MAPPATURA FISIONOMICA',
-    text: 'Prima di qualsiasi detersione o trattamento, osserviamo l’ovale del viso, la postura e la caduta naturale delle ciocche per comprendere proporzioni ed equilibrio personale.',
+    text: 'Studio di ovale, postura e caduta naturale delle ciocche prima di qualsiasi trattamento.',
   },
   {
     num: '02',
     title: 'RITUALE OLISTICO HAIR SPA AL LAVATESTA',
-    text: 'Un momento rigenerante al lavatesta con fitocosmesi olistica e manovre distensive per riequilibrare cuoio capelluto e fibra capillare nel silenzio del sanctum.',
+    text: 'Rituale rigenerante con fitocosmesi olistica nel silenzio del sanctum.',
   },
   {
     num: '03',
     title: 'TAGLIO SARTORIALE A CAPELLO NATURALE',
-    text: 'Scolpitura millimetrica a forbice a capello asciutto per rispettare i volumi reali della chioma e assicurare una gestione spontanea e naturale anche a casa.',
+    text: 'Scolpitura millimetrica a forbice a capello asciutto per volumi reali e gestione spontanea.',
   },
 ];
 
@@ -230,9 +230,9 @@ export function HomePage() {
             </h1>
 
             <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <p className="lg:col-span-6 text-sm sm:text-base leading-relaxed text-[#2F2318] max-w-xl">
-                Consulenza d’immagine, taglio sartoriale e rituali Hair SPA nel concept store di
-                Gallarate: oltre 35 anni di esperienza tra passerelle e backstage a Milano e Parigi.
+              <p className="lg:col-span-6 text-sm sm:text-base leading-relaxed text-[#2F2318] max-w-lg">
+                Taglio sartoriale, consulenza d’immagine e rituali Hair SPA a Gallarate. Oltre 35
+                anni tra Milano e Parigi.
               </p>
 
               <div className="lg:col-span-6 flex flex-wrap items-center gap-3.5 lg:justify-end">
@@ -309,12 +309,10 @@ export function HomePage() {
                 </h2>
               </MaskedReveal>
 
-              <p className="text-base leading-relaxed text-[#46382B]">
-                Con oltre 35 anni tra passerelle e backstage a Milano e Parigi, Nicole Vinti ha
-                sviluppato un metodo esclusivo che supera le mode passeggere per rivelare
-                l’identità autentica di ogni persona. Tagli su misura — corti di carattere, medi
-                dinamici, ricci naturali e lunghi fluidi — dialogano con effetti luce, balayage,
-                shatush e gloss hair.
+              <p className="text-base leading-relaxed text-[#46382B] max-w-xl">
+                Oltre 35 anni tra passerelle e backstage tra Milano e Parigi: un metodo esclusivo
+                oltre le mode per tagli su misura — corti, medi, ricci e lunghi — con balayage,
+                shatush ed effetti luce.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-[#B08A4F]/25">
@@ -327,8 +325,7 @@ export function HomePage() {
                       ASCOLTO
                     </h3>
                     <p className="mt-1 text-sm text-[#46382B]">
-                      Colloquio preventivo senza fretta per comprendere stile di vita, desideri e
-                      gestione quotidiana.
+                      Colloquio preventivo senza fretta.
                     </p>
                   </div>
                 </div>
@@ -342,8 +339,7 @@ export function HomePage() {
                       MATERIA VIVA
                     </h3>
                     <p className="mt-1 text-sm text-[#46382B]">
-                      Rispetto rigoroso della fibra biologica e selezione di ingredienti biodinamici
-                      ad alta affinità.
+                      Rispetto biologico e attivi biodinamici.
                     </p>
                   </div>
                 </div>
@@ -382,10 +378,9 @@ export function HomePage() {
                   L’Esperienza in Salone
                 </h2>
               </MaskedReveal>
-              <p className="text-base leading-relaxed text-[#46382B] max-w-xl">
-                Ogni gesto in atelier segue un ritmo misurato: dall’analisi iniziale al lavatesta
-                multisensoriale, fino alla scolpitura finale davanti allo specchio. Un tempo
-                dedicato interamente al piacere di piacersi.
+              <p className="text-base leading-relaxed text-[#46382B] max-w-md">
+                Dalla diagnosi iniziale al lavatesta olistico, fino al taglio a forbice davanti allo
+                specchio: il piacere di piacersi.
               </p>
 
               <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#B08A4F]/30 max-w-lg">
@@ -512,9 +507,8 @@ export function HomePage() {
                 </h2>
               </MaskedReveal>
               <p className="text-base leading-relaxed text-[#DCCDB4]">
-                Il concept store nasce come percorso sensoriale progettato dall’architetto Barbara
-                Rigolio: luce naturale modulata, acustica ovattata, materiali organici e
-                profumazioni su misura accompagnano ogni fase della permanenza.
+                Percorso sensoriale firmato dall’architetto Barbara Rigolio: luce modulata, acustica
+                ovattata, materiali organici e profumazioni su misura.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#B08A4F]/25">
@@ -556,9 +550,8 @@ export function HomePage() {
               <h3 className="font-editorial text-3xl sm:text-5xl text-[#FDFBF7]">
                 Dalla diagnosi fisionomica alla quiete interiore.
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#DCCDB4] max-w-2xl">
-                Un’analisi armocromatica e morfologica rigorosa, lontana dalle mode fugaci, unita a
-                protocolli botanici e ricostruttivi per rispettare l’identità della chioma.
+              <p className="text-sm sm:text-base leading-relaxed text-[#DCCDB4] max-w-xl">
+                Analisi armocromatica e morfologica senza mode fugaci, unita a protocolli botanici.
               </p>
             </div>
             <div className="lg:col-span-5 grid grid-cols-2 gap-6">
@@ -808,9 +801,7 @@ export function HomePage() {
             </div>
             <div className="lg:col-span-5 space-y-5">
               <p className="text-sm sm:text-base leading-relaxed text-[#46382B]">
-                Architettura del velo, equilibrio della luce e proporzione con l’abito: Nicole
-                segue personalmente il percorso sposa con prove dedicate e assistenza il giorno del
-                matrimonio.
+                Architettura del velo e della luce: prove dedicate e assistenza il giorno del sì.
               </p>
               <TransitionLink
                 to="/matrimoni"
