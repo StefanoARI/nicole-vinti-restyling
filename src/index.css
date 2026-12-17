@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F6F1E7;
+  --color-ivory: #F3ECDF;
+  --color-sand: #E9DFCE;
+  --color-sand-deep: #DCCDB4;
+  --color-espresso: #1C130C;
+  --color-gold: #B08A4F;
+  --color-gold-light: #C8A56C;
+  --color-warm-white: #FDFBF7;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #F6F1E7;
+    color: #1C130C;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F6F1E7;
+    color: #1C130C;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B08A4F;
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-magazine {
+  font-family: var(--font-display);
+}
+
+.text-outline-gold {
+  -webkit-text-stroke: 1px rgba(176, 138, 79, 0.3);
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1px rgba(28, 19, 12, 0.14);
+  color: transparent;
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1px rgba(246, 241, 231, 0.16);
+  color: transparent;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.editorial-bw {
+  filter: grayscale(100%) contrast(1.04);
+  transition: filter 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .editorial-bw,
+.editorial-bw:hover {
+  filter: grayscale(0%) contrast(1);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-track {
+    animation: none !important;
+  }
+  .editorial-bw {
+    transition: none !important;
+  }
+}
