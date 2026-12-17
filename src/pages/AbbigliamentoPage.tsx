@@ -7,7 +7,7 @@ import { BOUTIQUE_FAQS } from '../data/faqs';
 import { NAV_ROUTES, SITE_INFO } from '../data/site';
 import { createFaqJsonLd, usePageSEO } from '../utils/seo';
 import {
-  ClipRevealImage,
+  EditorialCollage,
   EditorialEyebrow,
   FaqAccordion,
   MagneticWrap,
@@ -124,13 +124,15 @@ export function AbbigliamentoPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <ClipRevealImage
-                src={NV_LOOKBOOK_ITEMS[0].src}
-                alt={NV_LOOKBOOK_ITEMS[0].alt}
+              <VideoReelPanel
+                posterSrc={NV_LOOKBOOK_ITEMS[0].src}
+                posterAlt={NV_LOOKBOOK_ITEMS[0].alt}
+                durationLabel="ATELIER"
+                badgeLabel="NV COLLECTION"
+                videoSrc={MEDIA.videos.nvCollection}
+                caption="Tessuti naturali, tagli sartoriali e prova privata nel concept store"
+                credit="@nvfashioncollection • Via E. Ferrario 24, Gallarate"
                 aspectClassName="aspect-[3/4]"
-                revealStyle="wipe-left"
-                parallax
-                priority
               />
             </div>
           </div>
@@ -170,15 +172,12 @@ export function AbbigliamentoPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <VideoReelPanel
-                posterSrc={NV_LOOKBOOK_ITEMS[3].src}
-                posterAlt={NV_LOOKBOOK_ITEMS[3].alt}
-                durationLabel="ATELIER"
-                badgeLabel="NV COLLECTION"
-                videoSrc={MEDIA.videos.nvCollection}
-                caption="Tessuti naturali, tagli sartoriali e prova privata nel concept store"
-                credit="@nvfashioncollection • Via E. Ferrario 24, Gallarate"
-                aspectClassName="aspect-[4/5]"
+              <EditorialCollage
+                primarySrc={NV_LOOKBOOK_ITEMS[3].src}
+                primaryAlt={NV_LOOKBOOK_ITEMS[3].alt}
+                secondarySrc={NV_LOOKBOOK_ITEMS[7].src}
+                secondaryAlt={NV_LOOKBOOK_ITEMS[7].alt}
+                label="EDIZIONE LIMITATA • GALLARATE"
               />
             </div>
           </div>
