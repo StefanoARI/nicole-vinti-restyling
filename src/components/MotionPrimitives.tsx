@@ -185,18 +185,20 @@ export function ClipRevealImage({
   );
 }
 
-/** Asymmetric overlapping two-photo editorial collage with opposing entrance & scroll parallax */
+/** Asymmetric overlapping two-photo/video editorial collage with opposing entrance & scroll parallax */
 export function EditorialCollage({
   primarySrc,
   primaryAlt,
   secondarySrc,
   secondaryAlt,
+  secondaryVideoSrc,
   label,
 }: {
   primarySrc: string;
   primaryAlt: string;
   secondarySrc: string;
   secondaryAlt: string;
+  secondaryVideoSrc?: string;
   label?: string;
 }) {
   const prefersReduced = useReducedMotion();
@@ -234,13 +236,24 @@ export function EditorialCollage({
         transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         className="relative -mt-16 sm:-mt-24 ml-auto w-[54%] border-4 border-[#F3ECDF] shadow-2xl"
       >
-        <ClipRevealImage
-          src={secondarySrc}
-          alt={secondaryAlt}
-          aspectClassName="aspect-[4/5]"
-          revealStyle="curtain-up"
-          bwToColor
-        />
+        {secondaryVideoSrc ? (
+          <MotionVideoFrame
+            videoSrc={secondaryVideoSrc}
+            posterSrc={secondarySrc}
+            alt={secondaryAlt}
+            aspectClassName="aspect-[4/5]"
+            revealStyle="curtain-up"
+            bwToColor
+          />
+        ) : (
+          <ClipRevealImage
+            src={secondarySrc}
+            alt={secondaryAlt}
+            aspectClassName="aspect-[4/5]"
+            revealStyle="curtain-up"
+            bwToColor
+          />
+        )}
       </motion.div>
 
       {label && (
@@ -249,6 +262,64 @@ export function EditorialCollage({
         </span>
       )}
     </div>
+  );
+}
+
+/** Autoplaying editorial video frame with clip-path entrance & optional B&W-to-color hover */
+export function MotionVideoFrame({
+  videoSrc,
+  posterSrc,
+  alt,
+  aspectClassName = 'aspect-[3/4]',
+  revealStyle = 'curtain-up',
+  delay = 0,
+  bwToColor = false,
+  className = '',
+}: {
+  videoSrc: string;
+  posterSrc: string;
+  alt: string;
+  aspectClassName?: string;
+  revealStyle?: RevealStyle;
+  delay?: number;
+  bwToColor?: boolean;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={prefersReduced ? false : { clipPath: CLIP_INITIAL[revealStyle], opacity: 0.45 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative w-full overflow-hidden bg-[#1C130C] ${aspectClassName} ${className}`}
+    >
+      {prefersReduced ? (
+        <img
+          src={posterSrc}
+          alt={alt}
+          loading="lazy"
+          className={`h-full w-full object-cover ${bwToColor ? 'editorial-bw' : ''}`}
+        />
+      ) : (
+        <video
+          src={videoSrc}
+          poster={posterSrc}
+          aria-label={alt}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className={`h-full w-full object-cover ${
+            bwToColor
+              ? 'editorial-bw'
+              : 'transition-transform duration-700 group-hover:scale-[1.04]'
+          }`}
+        />
+      )}
+    </motion.div>
   );
 }
 
@@ -500,8 +571,12 @@ export function VideoReelPanel({
   };
 
   return (
-    <div
+    <motion.div
       ref={containerRef}
+      initial={prefersReduced ? false : { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.5 }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative overflow-hidden border border-[#B08A4F]/35 bg-[#1C130C] text-[#F6F1E7] ${aspectClassName}`}
     >
       {youtubeId && ytActive ? (
@@ -629,7 +704,7 @@ export function VideoReelPanel({
           </div>
         </>
       )}
-    </div>
+    </motion.div>
   );
 }
 

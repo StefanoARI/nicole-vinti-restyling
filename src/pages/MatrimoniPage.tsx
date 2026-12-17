@@ -210,7 +210,7 @@ export function MatrimoniPage() {
                 posterAlt={MEDIA.brides[1].alt}
                 durationLabel="00:45 min"
                 badgeLabel="BRIDAL REEL"
-                youtubeId={MEDIA.reels.percorsoSposa}
+                videoSrc={MEDIA.videos.percorsoSposa}
                 caption="L’arte dell’acconciatura sposa: prove, velo e luce con Nicole Vinti"
                 credit="@nicole_vinti_bridalhairstylist • Gallarate & Milano"
                 aspectClassName="aspect-[4/5]"

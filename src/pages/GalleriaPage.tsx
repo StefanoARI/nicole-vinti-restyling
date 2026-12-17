@@ -229,7 +229,7 @@ export function GalleriaPage() {
                 posterAlt={reel.posterAlt}
                 durationLabel={reel.durationLabel}
                 badgeLabel="PRIMA & DOPO"
-                youtubeId={reel.id}
+                videoSrc={reel.videoSrc}
                 caption={reel.title}
                 credit="@nicole.vinti_official • Gallarate"
                 aspectClassName="aspect-[9/15]"

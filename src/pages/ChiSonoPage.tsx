@@ -375,7 +375,8 @@ export function ChiSonoPage() {
                 primarySrc={MEDIA.hairSpa}
                 primaryAlt="Salone multisensoriale Total Emotion 2016 a Gallarate progettato da Barbara Rigolio"
                 secondarySrc={MEDIA.copertina}
-                secondaryAlt="Styling e luce naturale nel salone Total Emotion"
+                secondaryAlt="Consulenza e lavoro artigianale di Nicole Vinti in salone"
+                secondaryVideoSrc={MEDIA.videos.nicoleConsulenza}
                 label="ARCHITETTURA BARBARA RIGOLIO • 2016"
               />
             </div>

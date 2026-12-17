@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Camera, Check, Play, X } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Camera, Check } from 'lucide-react';
 import { MEDIA, mediaUrl } from '../data/media';
 import { HOME_FAQS } from '../data/faqs';
 import { NAV_ROUTES, SITE_INFO } from '../data/site';
@@ -14,6 +14,7 @@ import {
   MagneticWrap,
   MarqueeBanner,
   MaskedReveal,
+  MotionVideoFrame,
   ParallaxOutlineWord,
   TransitionLink,
   VerticalEdgeLabel,
@@ -60,30 +61,30 @@ const SERVIZI_CARDS = [
   {
     title: 'Beauty & Hair SPA',
     subtitle: 'Olaplex, collagene, cheratina e rituali rigeneranti al lavatesta.',
-    image: MEDIA.hairSpa,
-    alt: 'Rituale Beauty e Hair SPA al lavatesta con Olaplex e collagene a Gallarate',
-    youtubeId: MEDIA.reels.trattamentoCheratina,
+    poster: MEDIA.hairSpa,
+    videoSrc: MEDIA.videos.trattamentoCheratina,
+    alt: 'Rituale Beauty e Hair SPA al lavatesta con Olaplex e cheratina a Gallarate',
   },
   {
     title: 'Extension e Infoltimento',
     subtitle: 'Cheratina, Trimmer e Microlinea su misura per volume e lunghezza.',
-    image: MEDIA.chiSono.risultati,
-    alt: 'Lunghezza e volume naturale con extension professionali Nicole Vinti',
-    youtubeId: MEDIA.reels.extensionInfoltimento,
+    poster: MEDIA.chiSono.risultati,
+    videoSrc: MEDIA.videos.extensionGallarate,
+    alt: 'Extension professionali e infoltimento naturale Nicole Vinti a Gallarate',
   },
   {
     title: 'Tagli, Balayage ed Effetti Luce',
     subtitle: 'Taglio sartoriale donna, shatush a mano libera, balayage e gloss.',
-    image: MEDIA.copertina,
-    alt: 'Balayage luminoso e piega sartoriale nel salone Nicole Vinti',
-    youtubeId: MEDIA.reels.acconciatura,
+    poster: MEDIA.copertina,
+    videoSrc: MEDIA.videos.nicoleAlLavoro,
+    alt: 'Nicole al lavoro su taglio sartoriale, piega e balayage in salone',
   },
   {
     title: 'Parrucchiera Sposa & Haute Couture',
     subtitle: 'Consulenza bridal, prove dedicate e acconciature per il giorno del sì.',
-    image: mediaUrl('Galleria02.jpg'),
-    alt: 'Acconciatura sposa Haute Couture firmata Nicole Vinti',
-    youtubeId: MEDIA.reels.sposaCouture,
+    poster: mediaUrl('Galleria02.jpg'),
+    videoSrc: MEDIA.videos.sposaHauteCouture,
+    alt: 'Parrucchiera Sposa e Haute Couture firmata Nicole Vinti',
   },
 ];
 
@@ -95,22 +96,6 @@ export function HomePage() {
     canonicalPath: '/',
     jsonLd: [HAIR_SALON_JSON_LD, createFaqJsonLd(HOME_FAQS)],
   });
-
-  const [activeServiceReel, setActiveServiceReel] = useState<{
-    title: string;
-    youtubeId?: string;
-    videoSrc?: string;
-    aspectClass?: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!activeServiceReel) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveServiceReel(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [activeServiceReel]);
 
   const prefersReduced = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
@@ -163,16 +148,24 @@ export function HomePage() {
             transition={{ duration: 1.0, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="hidden md:block relative h-full min-h-[75vh] overflow-hidden"
           >
-            <motion.img
-              src={MEDIA.hairSpa}
-              alt="Zona Hair SPA e rituali rigeneranti Nicole Vinti"
-              loading="eager"
-              fetchPriority="high"
-              initial={prefersReduced ? false : { scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.25, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full object-cover editorial-bw"
-            />
+            {prefersReduced ? (
+              <img
+                src={MEDIA.hairSpa}
+                alt="Zona Hair SPA e rituali rigeneranti Nicole Vinti"
+                className="h-full w-full object-cover editorial-bw"
+              />
+            ) : (
+              <video
+                src={MEDIA.videos.trattamentoCheratina}
+                poster={MEDIA.hairSpa}
+                aria-label="Rituale Hair SPA e trattamento alla cheratina nel salone Nicole Vinti"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover editorial-bw"
+              />
+            )}
           </motion.div>
 
           <motion.div
@@ -182,16 +175,24 @@ export function HomePage() {
             transition={{ duration: 1.05, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="hidden md:block relative h-full min-h-[75vh] overflow-hidden"
           >
-            <motion.img
-              src={MEDIA.brides[3].src}
-              alt={MEDIA.brides[3].alt}
-              loading="eager"
-              fetchPriority="high"
-              initial={prefersReduced ? false : { scale: 1.12 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.3, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full w-full object-cover object-top"
-            />
+            {prefersReduced ? (
+              <img
+                src={MEDIA.brides[3].src}
+                alt={MEDIA.brides[3].alt}
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <video
+                src={MEDIA.videos.sposaHauteCouture}
+                poster={MEDIA.brides[3].src}
+                aria-label="Parrucchiera sposa e haute coiffure firmata Nicole Vinti"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="h-full w-full object-cover"
+              />
+            )}
           </motion.div>
         </div>
 
@@ -411,15 +412,15 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Functional Vertical Reel Panel */}
+            {/* Autoplaying Vertical Reel Panel */}
             <div className="lg:col-span-6 lg:pl-10">
               <div className="relative max-w-md mx-auto lg:ml-auto">
                 <VideoReelPanel
                   posterSrc={MEDIA.hairSpa}
-                  posterAlt="Rituale Hair SPA al lavatesta nel concept store di Gallarate"
+                  posterAlt="Dalla consulenza d’immagine al taglio di capelli donna con Nicole Vinti"
                   durationLabel="00:16 min"
                   badgeLabel="REEL"
-                  youtubeId={MEDIA.reels.esperienzaSalone}
+                  videoSrc={MEDIA.videos.reelNicoleVinti}
                   caption="Dalla consulenza d’immagine al taglio di capelli donna con Nicole Vinti"
                   credit="@nicole.vinti_official • Concept Store Gallarate (VA)"
                   aspectClassName="aspect-[9/13]"
@@ -538,6 +539,7 @@ export function HomePage() {
                 primaryAlt="Spazio rigenerativo Hair SPA nel concept store di Gallarate"
                 secondarySrc={MEDIA.chiSono.analisiFisionomica}
                 secondaryAlt="Consulenza personalizzata e studio fisionomico in salone"
+                secondaryVideoSrc={MEDIA.videos.nicoleConsulenza}
                 label="SPAZIO RIGENERATIVO • GALLARATE"
               />
             </div>
@@ -641,34 +643,20 @@ export function HomePage() {
             {SERVIZI_CARDS.map((card, idx) => {
               const styles = ['curtain-up', 'wipe-left', 'curtain-down', 'wipe-right'] as const;
               return (
-                <div
+                <TransitionLink
                   key={card.title}
+                  to="/servizi"
                   className="group relative border border-[#B08A4F]/30 bg-[#FDFBF7] overflow-hidden hover:border-[#1C130C] transition-colors flex flex-col"
                 >
-                  <div className="relative">
-                    <TransitionLink to="/servizi" className="block">
-                      <ClipRevealImage
-                        src={card.image}
-                        alt={card.alt}
-                        aspectClassName="aspect-[3/4]"
-                        revealStyle={styles[idx % styles.length]}
-                        delay={idx * 0.08}
-                        parallax={idx % 2 === 1}
-                      />
-                    </TransitionLink>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveServiceReel({ title: card.title, youtubeId: card.youtubeId })
-                      }
-                      aria-label={`Guarda il reel ${card.title}`}
-                      className="absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#1C130C]/85 backdrop-blur-sm border border-[#B08A4F]/60 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6F1E7] hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
-                    >
-                      <Play className="h-3 w-3 fill-current" aria-hidden="true" />
-                      <span>Reel</span>
-                    </button>
-                  </div>
-                  <TransitionLink to="/servizi" className="p-5 flex-1 block">
+                  <MotionVideoFrame
+                    videoSrc={card.videoSrc}
+                    posterSrc={card.poster}
+                    alt={card.alt}
+                    aspectClassName="aspect-[3/4]"
+                    revealStyle={styles[idx % styles.length]}
+                    delay={idx * 0.08}
+                  />
+                  <div className="p-5 flex-1">
                     <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#8F6C35]">
                       <span>0{idx + 1}</span>
                       <ArrowUpRight
@@ -678,69 +666,11 @@ export function HomePage() {
                     </div>
                     <h3 className="mt-2 font-editorial text-2xl text-[#1C130C]">{card.title}</h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#5C4B3B]">{card.subtitle}</p>
-                  </TransitionLink>
-                </div>
+                  </div>
+                </TransitionLink>
               );
             })}
           </div>
-
-          <AnimatePresence>
-            {activeServiceReel && (
-              <motion.div
-                key="service-reel-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-label={`Reel: ${activeServiceReel.title}`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setActiveServiceReel(null)}
-                className="fixed inset-0 z-[95] flex items-center justify-center bg-[#1C130C]/90 backdrop-blur-md p-4 sm:p-8"
-              >
-                <div
-                  onClick={(e) => e.stopPropagation()}
-                  className={`relative w-full border border-[#B08A4F]/50 bg-[#1C130C] shadow-2xl ${
-                    activeServiceReel.videoSrc && activeServiceReel.aspectClass === 'aspect-video'
-                      ? 'max-w-4xl'
-                      : 'max-w-sm sm:max-w-md'
-                  }`}
-                >
-                  <div className="flex items-center justify-between border-b border-[#B08A4F]/30 px-4 py-3 text-[#F6F1E7]">
-                    <span className="font-editorial italic text-xl">
-                      {activeServiceReel.title}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveServiceReel(null)}
-                      aria-label="Chiudi reel"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#B08A4F]/50 hover:bg-[#B08A4F] hover:text-[#1C130C] transition-colors"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                  <div className={`${activeServiceReel.aspectClass ?? 'aspect-[9/16]'} w-full bg-black`}>
-                    {activeServiceReel.videoSrc ? (
-                      <video
-                        src={activeServiceReel.videoSrc}
-                        controls
-                        autoPlay
-                        playsInline
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <iframe
-                        src={`https://www.youtube.com/embed/${activeServiceReel.youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
-                        title={activeServiceReel.title}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        className="h-full w-full border-0"
-                      />
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           {/* Real price transparency strip */}
           <div className="mt-10 border border-[#B08A4F]/40 bg-[#FDFBF7] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

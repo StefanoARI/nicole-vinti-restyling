@@ -7,6 +7,7 @@ import {
   type ServiceCategory,
   type ServiceItem,
 } from '../data/services';
+import { MEDIA } from '../data/media';
 import { SERVICES_FAQS } from '../data/faqs';
 import { NAV_ROUTES } from '../data/site';
 import { createFaqJsonLd, usePageSEO } from '../utils/seo';
@@ -18,6 +19,7 @@ import {
   ParallaxOutlineWord,
   TransitionLink,
   VerticalEdgeLabel,
+  VideoReelPanel,
 } from '../components/MotionPrimitives';
 import { AppointmentBuilder } from '../components/AppointmentBuilder';
 import { FinalCta } from '../components/FinalCta';
@@ -94,9 +96,52 @@ export function ServiziPage() {
       {/* 2. MARQUEE */}
       <MarqueeBanner />
 
-      {/* 3. NOTA ORGANIZZAZIONE */}
-      <section className="py-10 bg-[#FDFBF7] border-b border-[#B08A4F]/25">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      {/* 3. REEL IN MOVIMENTO DAL SALONE + NOTA ORGANIZZAZIONE */}
+      <section className="py-12 sm:py-16 bg-[#FDFBF7] border-b border-[#B08A4F]/25">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <VideoReelPanel
+              posterSrc={MEDIA.chiSono.analisiFisionomica}
+              posterAlt="Trasformazione colore da mora a bionda a Gallarate"
+              durationLabel="COLORE & LUCE"
+              badgeLabel="IN SALONE"
+              videoSrc={MEDIA.videos.daMoraABionda}
+              caption="Da mora a bionda"
+              credit="Balayage & Shatush"
+              aspectClassName="aspect-[9/14]"
+            />
+            <VideoReelPanel
+              posterSrc={MEDIA.hairSpa}
+              posterAlt="Trattamento alla cheratina e Hair SPA al lavatesta"
+              durationLabel="HAIR SPA"
+              badgeLabel="RITUALE"
+              videoSrc={MEDIA.videos.trattamentoCheratina}
+              caption="Trattamento alla cheratina"
+              credit="Olaplex, Collagene & Hair SPA"
+              aspectClassName="aspect-[9/14]"
+            />
+            <VideoReelPanel
+              posterSrc={MEDIA.copertina}
+              posterAlt="Taglio e acconciatura Nicole Vinti"
+              durationLabel="STYLING"
+              badgeLabel="ATELIER"
+              videoSrc={MEDIA.videos.acconciatura}
+              caption="Taglio & Acconciatura"
+              credit="Scolpitura & Piega"
+              aspectClassName="aspect-[9/14]"
+            />
+            <VideoReelPanel
+              posterSrc={MEDIA.chiSono.risultati}
+              posterAlt="Extension professionali e infoltimento a Gallarate"
+              durationLabel="EXTENSION"
+              badgeLabel="CONSULENZA"
+              videoSrc={MEDIA.videos.reelExtension}
+              caption="Extension & Infoltimento"
+              credit="Cheratina, Trimmer & Microlinea"
+              aspectClassName="aspect-[9/14]"
+            />
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 border border-[#B08A4F]/40 bg-[#F3ECDF] p-5 sm:p-6">
             <Info className="h-5 w-5 text-[#B08A4F] shrink-0" aria-hidden="true" />
             <div className="text-sm text-[#2F2318] leading-relaxed">
