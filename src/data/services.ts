@@ -18,8 +18,8 @@ export interface ServiceItem {
   isQuote: boolean;
   durationDisplay: string;
   durationMinutes: number | null;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -213,8 +213,6 @@ export const SERVICES: ServiceItem[] = [
     isQuote: false,
     durationDisplay: '30 minuti',
     durationMinutes: 30,
-    image: MEDIA.nicolePortrait,
-    imageAlt: 'Taglio sartoriale uomo nel salone di Nicole Vinti a Gallarate',
   },
   {
     id: 'piega',

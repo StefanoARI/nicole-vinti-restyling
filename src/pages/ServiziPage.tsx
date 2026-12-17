@@ -125,7 +125,7 @@ export function ServiziPage() {
       >
         {/* Floating hover preview (desktop fine pointer only) */}
         <AnimatePresence>
-          {canHover && !prefersReduced && hoveredService && (
+          {canHover && !prefersReduced && hoveredService?.image && (
             <motion.div
               key="service-hover-preview"
               aria-hidden="true"
