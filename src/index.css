@@ -21,6 +21,7 @@
     color: #1C130C;
     font-family: var(--font-sans);
     scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {

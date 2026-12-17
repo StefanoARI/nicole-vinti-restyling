@@ -52,9 +52,9 @@ export function Header() {
             <img
               src={MEDIA.logoGoldSvg}
               alt="Logo Nicole Vinti"
-              className={`transition-all duration-300 w-auto ${scrolled ? 'h-8 sm:h-9' : 'h-10 sm:h-11'}`}
+              className={`transition-all duration-300 w-auto shrink-0 ${scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'}`}
             />
-            <div className="flex flex-col leading-none">
+            <div className="hidden sm:flex flex-col leading-none">
               <span className="font-editorial text-xl sm:text-2xl tracking-wide text-[#1C130C] group-hover:text-[#8F6C35] transition-colors">
                 {SITE_INFO.brandName}
               </span>
@@ -100,10 +100,10 @@ export function Header() {
               <span>{SITE_INFO.phoneDisplay}</span>
             </a>
 
-            <MagneticWrap className="hidden md:inline-block">
+            <MagneticWrap className="inline-block">
               <TransitionLink
                 to="/contatti"
-                className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 sm:px-5 py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] transition-all duration-300 ${
                   location.pathname === '/contatti'
                     ? 'bg-[#1C130C] border-[#1C130C] text-[#F6F1E7]'
                     : 'border-[#1C130C] text-[#1C130C] hover:bg-[#1C130C] hover:text-[#F6F1E7]'
@@ -120,10 +120,10 @@ export function Header() {
               onClick={() => setOpenForPath(location.pathname)}
               aria-label="Apri menu di navigazione"
               aria-expanded={mobileOpen}
-              className="inline-flex lg:hidden items-center gap-2 rounded-full border border-[#B08A4F]/50 bg-[#FDFBF7]/75 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C130C]"
+              className="inline-flex lg:hidden items-center gap-2 rounded-full border border-[#1C130C]/35 bg-[#FDFBF7] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C130C] shadow-xs hover:border-[#1C130C] transition-colors"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Menu</span>
+              <Menu className="h-4 w-4 text-[#8F6C35]" aria-hidden="true" />
+              <span>Menu</span>
             </button>
           </div>
         </div>
